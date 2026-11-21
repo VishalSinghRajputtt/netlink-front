@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme-dark.css">
+    <script src="theme-toggle.js"></script>
 
 </head>
 
@@ -27,7 +29,7 @@
             <li class="dropdown-link">
                 <a href="#">Solutions <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i></a>
                 <ul class="dropdown-menu-custom">
-                    <li><a href="front.html">Hardware & Infrastructure</a></li>
+                    <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
                     <li><a href="software.html">Software & Digital Solutions</a></li>
                     <li><a href="advisory.html">Digital Growth & Advisory</a></li>
                     <li><a href="crm.html">CRM Solutions</a></li>
@@ -41,6 +43,15 @@
         </ul>
 
         <div class="header-right">
+            <!-- Theme Toggle Switch (Dark / Light) -->
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" onclick="toggleTheme()">
+                    <i class="fa-solid fa-sun theme-icon-sun"></i>
+                    <i class="fa-solid fa-moon theme-icon-moon"></i>
+                    <span class="theme-slider-thumb"></span>
+                </button>
+            </div>
+
             <div class="phone-no">
                 <a href="tel:+919823323456" style="text-decoration:none; color:inherit;">
                     <i class="fa-solid fa-phone" style="color: var(--primary-green);"></i> +91 98233 23456
@@ -69,7 +80,7 @@
 
         <ul class="sidebar-menu">
             <li><a href="front.html">Home</a></li>
-            <li><a href="front.html">Hardware & Infrastructure</a></li>
+            <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
             <li><a href="software.html">Software & Digital Solutions</a></li>
             <li><a href="advisory.html">Digital Growth & Advisory</a></li>
             <li><a href="crm.html">CRM Solutions</a></li>
@@ -81,6 +92,14 @@
         </ul>
 
         <div class="sidebar-action">
+            <div class="sidebar-theme-toggle">
+                <span><i class="fa-solid fa-circle-half-stroke me-2"></i> Theme Mode</span>
+                <button type="button" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" onclick="toggleTheme()">
+                    <i class="fa-solid fa-sun theme-icon-sun"></i>
+                    <i class="fa-solid fa-moon theme-icon-moon"></i>
+                    <span class="theme-slider-thumb"></span>
+                </button>
+            </div>
             <a href="javascript:void(0)" onclick="openInquiryModal('General Consultation')" class="btn-green text-decoration-none text-center">Discuss Your Requirement &rarr;</a>
             <div class="phone-no">
                 <i class="fa-solid fa-phone" style="color: var(--primary-green);"></i> +91 98233 23456
@@ -446,7 +465,6 @@
                             <h4>Hardware & Infrastructure</h4>
                             <span>Computers, Networking, CCTV & Cloud Setup</span>
                         </div>
-                        <!-- <i class="fa-solid fa-chevron-right stream-pill-arrow"></i> -->
                     </div>
 
                     <!-- Stream 2: Software -->
@@ -458,7 +476,6 @@
                             <h4>Software & Digital Solutions</h4>
                             <span>Websites, Custom Web Apps, ERP & CRM</span>
                         </div>
-                        <!-- <i class="fa-solid fa-chevron-right stream-pill-arrow"></i> -->
                     </div>
 
                     <!-- Stream 3: Advisory -->
@@ -470,7 +487,6 @@
                             <h4>Digital Growth & Advisory</h4>
                             <span>Strategy, Process Automation & Consulting</span>
                         </div>
-                        <!-- <i class="fa-solid fa-chevron-right stream-pill-arrow"></i> -->
                     </div>
 
                     <!-- Stream 4: Innovations -->
@@ -482,7 +498,6 @@
                             <h4>Netlink Innovations</h4>
                             <span>Exclusive In-House SaaS & Digital Products</span>
                         </div>
-                        <!-- <i class="fa-solid fa-chevron-right stream-pill-arrow"></i> -->
                     </div>
                 </div>
 
@@ -551,16 +566,16 @@
             <form class="inquiry-form" id="universalInquiryForm" onsubmit="handleInquirySubmit(event)">
                 <div class="form-group">
                     <label for="inqName">Your Full Name <span class="required">*</span></label>
-                    <input type="text" id="inqName" name="name" placeholder="e.g. Rahul Sharma" required>
+                    <input type="text" id="inqName" name="name" placeholder="Enter name" required>
                 </div>
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="inqPhone">Phone / WhatsApp <span class="required">*</span></label>
-                        <input type="tel" id="inqPhone" name="phone" placeholder="+91 98765 43210" required>
+                        <input type="tel" id="inqPhone" name="phone" placeholder="Enter phone number" required>
                     </div>
                     <div class="form-group">
                         <label for="inqEmail">Work Email</label>
-                        <input type="email" id="inqEmail" name="email" placeholder="rahul@company.com">
+                        <input type="email" id="inqEmail" name="email" placeholder="example@email.com">
                     </div>
                 </div>
                 <div class="form-group">
@@ -613,7 +628,7 @@
             <div class="footer-col">
                 <h4>Solutions</h4>
                 <ul>
-                    <li><a href="front.html">Hardware & Infrastructure</a></li>
+                    <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
                     <li><a href="software.html">Software & Digital Solutions</a></li>
                     <li><a href="advisory.html">Digital Growth & Advisory</a></li>
                     <li><a href="crm.html">CRM Solutions</a></li>

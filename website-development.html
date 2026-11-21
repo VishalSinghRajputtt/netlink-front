@@ -12,7 +12,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
     <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme-dark.css">
+    <script src="theme-toggle.js"></script>
 </head>
 
 <body>
@@ -30,7 +33,7 @@
             <li class="dropdown-link">
                 <a href="#" class="active">Solutions <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i></a>
                 <ul class="dropdown-menu-custom">
-                    <li><a href="front.html">Hardware & Infrastructure</a></li>
+                    <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
                     <li><a href="software.html">Software & Digital Solutions</a></li>
                     <li><a href="advisory.html">Digital Growth & Advisory</a></li>
                     <li><a href="crm.html">CRM Solutions</a></li>
@@ -44,6 +47,14 @@
         </ul>
 
         <div class="header-right">
+            <!-- Theme Toggle Switch (Dark / Light) -->
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" onclick="toggleTheme()">
+                    <i class="fa-solid fa-sun theme-icon-sun"></i>
+                    <i class="fa-solid fa-moon theme-icon-moon"></i>
+                    <span class="theme-slider-thumb"></span>
+                </button>
+            </div>
             <div class="phone-no">
                 <a href="tel:+919823323456" style="text-decoration:none; color:inherit;">
                     <i class="fa-solid fa-phone" style="color: var(--primary-green);"></i> +91 98233 23456
@@ -69,7 +80,7 @@
         </div>
         <ul class="sidebar-menu">
             <li><a href="front.html">Home</a></li>
-            <li><a href="front.html">Hardware & Infrastructure</a></li>
+            <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
             <li><a href="software.html">Software & Digital Solutions</a></li>
             <li><a href="advisory.html">Digital Growth & Advisory</a></li>
             <li><a href="crm.html">CRM Solutions</a></li>
@@ -464,7 +475,7 @@
             <div class="footer-col">
                 <h4>Solutions</h4>
                 <ul>
-                    <li><a href="front.html">Hardware & Infrastructure</a></li>
+                    <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
                     <li><a href="software.html">Software & Digital Solutions</a></li>
                     <li><a href="advisory.html">Digital Growth & Advisory</a></li>
                     <li><a href="crm.html">CRM Solutions</a></li>

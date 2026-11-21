@@ -14,6 +14,8 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script src="theme-toggle.js"></script>
 </head>
 
 <body>
@@ -32,7 +34,7 @@
       <li class="dropdown-link">
         <a href="#">Solutions <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i></a>
         <ul class="dropdown-menu-custom">
-          <li><a href="front.html">Hardware & Infrastructure</a></li>
+          <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
           <li><a href="software.html">Software & Digital Solutions</a></li>
           <li><a href="advisory.html">Digital Growth & Advisory</a></li>
           <li><a href="crm.html">CRM Solutions</a></li>
@@ -46,6 +48,14 @@
     </ul>
 
     <div class="header-right">
+            <!-- Theme Toggle Switch (Dark / Light) -->
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" onclick="toggleTheme()">
+                    <i class="fa-solid fa-sun theme-icon-sun"></i>
+                    <i class="fa-solid fa-moon theme-icon-moon"></i>
+                    <span class="theme-slider-thumb"></span>
+                </button>
+            </div>
       <div class="phone-no">
         <a href="tel:+919823323456" style="text-decoration:none; color:inherit;">
           <i class="fa-solid fa-phone" style="color: var(--primary-green, #16a34a);"></i> +91 98233 23456
@@ -74,7 +84,7 @@
 
     <ul class="sidebar-menu">
       <li><a href="front.html">Home</a></li>
-      <li><a href="front.html">Hardware & Infrastructure</a></li>
+      <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
       <li><a href="software.html">Software & Digital Solutions</a></li>
       <li><a href="advisory.html">Digital Growth & Advisory</a></li>
       <li><a href="crm.html">CRM Solutions</a></li>
@@ -94,17 +104,17 @@
   </aside>
 
   <!-- Hero Section -->
-  <section class="hero py-5" style="background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);">
+  <section class="hero why-hero py-5">
     <div class="container py-4">
       <div class="row align-items-center">
         <div class="col-lg-6 mb-5 mb-lg-0">
           <div class="badge-wrapper justify-content-start mb-3" style="display:flex; align-items:center; gap:8px;">
             <span class="badge" style="background:rgba(22,163,74,0.1); color:#16a34a; padding:6px 14px; border-radius:20px; font-weight:700; font-size:0.8rem;">TRUSTED IT & DIGITAL CONSULTANCY SINCE 1997</span>
           </div>
-          <h1 class="hero-title" style="font-size: 2.8rem; font-weight: 800; line-height: 1.2; color: #0f172a;">
+          <h1 class="hero-title" style="font-size: 2.8rem; font-weight: 800; line-height: 1.2;">
             Why Businesses Choose <span style="color: #16a34a;">Netlink</span> As Their Technology Partner
           </h1>
-          <p class="hero-text mt-3" style="font-size: 1.05rem; color: #64748b; line-height: 1.6;">
+          <p class="hero-text mt-3" style="font-size: 1.05rem; line-height: 1.6;">
             For over 27 years, Netlink has eliminated IT complexity for 25,000+ businesses across India. We deliver complete technology solutions—from reliable hardware & networking to custom software, CRM, ERP, and strategic growth advisory.
           </p>
           <div class="d-flex flex-wrap gap-3 mt-4">
@@ -116,16 +126,16 @@
           <div class="advisory-hero-image-wrapper position-relative">
             <img src="images/indian-leadership.jpg" alt="Netlink Leadership Team" class="img-fluid rounded-4 shadow-lg">
             
-            <div class="hero-floating-badge" style="top:-15px; left:5%; background:#fff; padding:10px 16px; border-radius:30px; box-shadow:0 8px 24px rgba(0,0,0,0.1); border:1px solid #f1f5f9; font-weight:700;">
+            <div class="hero-floating-badge" style="top:-15px; left:5%; padding:10px 16px; border-radius:30px; box-shadow:0 8px 24px rgba(0,0,0,0.1); font-weight:700;">
               <img src="https://cdn-icons-png.flaticon.com/512/3067/3067260.png" class="floating-badge-img" alt="Experience" style="width:20px;"> 27+ Years Legacy
             </div>
-            <div class="hero-floating-badge" style="top:-15px; right:5%; background:#fff; padding:10px 16px; border-radius:30px; box-shadow:0 8px 24px rgba(0,0,0,0.1); border:1px solid #f1f5f9; font-weight:700;">
+            <div class="hero-floating-badge" style="top:-15px; right:5%; padding:10px 16px; border-radius:30px; box-shadow:0 8px 24px rgba(0,0,0,0.1); font-weight:700;">
               <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="floating-badge-img" alt="Clients" style="width:20px;"> 25,000+ Clients
             </div>
-            <div class="hero-floating-badge" style="bottom:15px; left:-10px; background:#fff; padding:10px 16px; border-radius:30px; box-shadow:0 8px 24px rgba(0,0,0,0.1); border:1px solid #f1f5f9; font-weight:700;">
+            <div class="hero-floating-badge" style="bottom:15px; left:-10px; padding:10px 16px; border-radius:30px; box-shadow:0 8px 24px rgba(0,0,0,0.1); font-weight:700;">
               <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" class="floating-badge-img" alt="Support" style="width:20px;"> Single Point Partner
             </div>
-            <div class="hero-floating-badge" style="bottom:-15px; right:10%; background:#fff; padding:10px 16px; border-radius:30px; box-shadow:0 8px 24px rgba(0,0,0,0.1); border:1px solid #f1f5f9; font-weight:700;">
+            <div class="hero-floating-badge" style="bottom:-15px; right:10%; padding:10px 16px; border-radius:30px; box-shadow:0 8px 24px rgba(0,0,0,0.1); font-weight:700;">
               <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" class="floating-badge-img" alt="Retention" style="width:20px;"> 99% Client Retention
             </div>
           </div>
@@ -135,9 +145,9 @@
   </section>
 
   <!-- TRUST BAR -->
-  <section class="trust-bar py-4" style="background:#0f172a; color:#fff;">
+  <section class="trust-bar py-4">
     <div class="container text-center">
-      <div class="trust-title mb-3" style="font-weight:700; color:#94a3b8; letter-spacing:1px; font-size:0.85rem;">TRUSTED BY 25,000+ BUSINESSES ACROSS INDIA SINCE 1997</div>
+      <div class="trust-title mb-3" style="font-weight:700; letter-spacing:1px; font-size:0.85rem;">TRUSTED BY 25,000+ BUSINESSES ACROSS INDIA SINCE 1997</div>
       <div class="d-flex flex-wrap justify-content-center gap-4 text-white font-weight-bold" style="font-size:0.95rem;">
         <div><i class="fa-solid fa-industry text-success me-2"></i>Manufacturing</div>
         <div><i class="fa-solid fa-heart-pulse text-success me-2"></i>Healthcare & Clinics</div>
@@ -154,74 +164,74 @@
     <div class="container py-3">
       <div class="text-center max-w-700 mx-auto mb-5">
         <span class="badge mb-2" style="background:rgba(22,163,74,0.1); color:#16a34a; padding:6px 14px; border-radius:20px; font-weight:700;">OUR CORE DIFFERENTIATORS</span>
-        <h2 style="font-size: 2.2rem; font-weight: 800; color:#0f172a;">Six Reasons Businesses Rely On Netlink</h2>
+        <h2 style="font-size: 2.2rem; font-weight: 800;">Six Reasons Businesses Rely On Netlink</h2>
         <p class="text-muted mt-2">We combine deep technology expertise with business understanding to drive real outcomes.</p>
       </div>
 
       <div class="row g-4">
         <!-- Pillar 1 -->
         <div class="col-lg-4 col-md-6">
-          <div class="card-box h-100 p-4 text-start" style="background:#fff; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 8px 24px rgba(15,23,42,0.05); transition:all 0.3s ease;">
+          <div class="card-box h-100 p-4 text-start">
             <div class="icon-circle mb-3" style="width:60px; height:60px; border-radius:50%; background:rgba(22,163,74,0.1); display:flex; align-items:center; justify-content:center;">
               <img src="https://cdn-icons-png.flaticon.com/512/3067/3067260.png" class="card-icon-img" alt="Single Partner" style="width:32px;">
             </div>
-            <h5 class="fw-bold text-dark">One Partner for Everything</h5>
-            <p class="text-muted" style="font-size:0.9rem;">From hardware, CCTV, and servers to custom ERP, CRM, and web solutions—no need to coordinate with multiple vendors.</p>
+            <h5 class="fw-bold card-box-title">One Partner for Everything</h5>
+            <p class="card-box-desc" style="font-size:0.9rem;">From hardware, CCTV, and servers to custom ERP, CRM, and web solutions—no need to coordinate with multiple vendors.</p>
           </div>
         </div>
 
         <!-- Pillar 2 -->
         <div class="col-lg-4 col-md-6">
-          <div class="card-box h-100 p-4 text-start" style="background:#fff; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 8px 24px rgba(15,23,42,0.05); transition:all 0.3s ease;">
+          <div class="card-box h-100 p-4 text-start">
             <div class="icon-circle mb-3" style="width:60px; height:60px; border-radius:50%; background:rgba(22,163,74,0.1); display:flex; align-items:center; justify-content:center;">
               <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="card-icon-img" alt="Experience" style="width:32px;">
             </div>
-            <h5 class="fw-bold text-dark">27+ Years Proven Record</h5>
-            <p class="text-muted" style="font-size:0.9rem;">Established in 1997, we have navigated every technological shift, providing stable, future-proof guidance to our clients.</p>
+            <h5 class="fw-bold card-box-title">27+ Years Proven Record</h5>
+            <p class="card-box-desc" style="font-size:0.9rem;">Established in 1997, we have navigated every technological shift, providing stable, future-proof guidance to our clients.</p>
           </div>
         </div>
 
         <!-- Pillar 3 -->
         <div class="col-lg-4 col-md-6">
-          <div class="card-box h-100 p-4 text-start" style="background:#fff; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 8px 24px rgba(15,23,42,0.05); transition:all 0.3s ease;">
+          <div class="card-box h-100 p-4 text-start">
             <div class="icon-circle mb-3" style="width:60px; height:60px; border-radius:50%; background:rgba(22,163,74,0.1); display:flex; align-items:center; justify-content:center;">
               <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" class="card-icon-img" alt="Customized" style="width:32px;">
             </div>
-            <h5 class="fw-bold text-dark">Tailored & Practical</h5>
-            <p class="text-muted" style="font-size:0.9rem;">We don't push complex systems you don't need. We recommend simple, scalable solutions built around your exact business workflow.</p>
+            <h5 class="fw-bold card-box-title">Tailored & Practical</h5>
+            <p class="card-box-desc" style="font-size:0.9rem;">We don't push complex systems you don't need. We recommend simple, scalable solutions built around your exact business workflow.</p>
           </div>
         </div>
 
         <!-- Pillar 4 -->
         <div class="col-lg-4 col-md-6">
-          <div class="card-box h-100 p-4 text-start" style="background:#fff; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 8px 24px rgba(15,23,42,0.05); transition:all 0.3s ease;">
+          <div class="card-box h-100 p-4 text-start">
             <div class="icon-circle mb-3" style="width:60px; height:60px; border-radius:50%; background:rgba(22,163,74,0.1); display:flex; align-items:center; justify-content:center;">
               <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" class="card-icon-img" alt="Advisory" style="width:32px;">
             </div>
-            <h5 class="fw-bold text-dark">Business-First Advisory</h5>
-            <p class="text-muted" style="font-size:0.9rem;">Our technology recommendations are aligned with your growth, revenue, ROI, and process efficiency goals.</p>
+            <h5 class="fw-bold card-box-title">Business-First Advisory</h5>
+            <p class="card-box-desc" style="font-size:0.9rem;">Our technology recommendations are aligned with your growth, revenue, ROI, and process efficiency goals.</p>
           </div>
         </div>
 
         <!-- Pillar 5 -->
         <div class="col-lg-4 col-md-6">
-          <div class="card-box h-100 p-4 text-start" style="background:#fff; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 8px 24px rgba(15,23,42,0.05); transition:all 0.3s ease;">
+          <div class="card-box h-100 p-4 text-start">
             <div class="icon-circle mb-3" style="width:60px; height:60px; border-radius:50%; background:rgba(22,163,74,0.1); display:flex; align-items:center; justify-content:center;">
               <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" class="card-icon-img" alt="Support" style="width:32px;">
             </div>
-            <h5 class="fw-bold text-dark">Unmatched Post-Deployment Support</h5>
-            <p class="text-muted" style="font-size:0.9rem;">Dedicated on-site and remote engineers ensure zero downtime, rapid resolution, and continuous peace of mind.</p>
+            <h5 class="fw-bold card-box-title">Unmatched Post-Deployment Support</h5>
+            <p class="card-box-desc" style="font-size:0.9rem;">Dedicated on-site and remote engineers ensure zero downtime, rapid resolution, and continuous peace of mind.</p>
           </div>
         </div>
 
         <!-- Pillar 6 -->
         <div class="col-lg-4 col-md-6">
-          <div class="card-box h-100 p-4 text-start" style="background:#fff; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 8px 24px rgba(15,23,42,0.05); transition:all 0.3s ease;">
+          <div class="card-box h-100 p-4 text-start">
             <div class="icon-circle mb-3" style="width:60px; height:60px; border-radius:50%; background:rgba(22,163,74,0.1); display:flex; align-items:center; justify-content:center;">
               <img src="https://cdn-icons-png.flaticon.com/512/2103/2103601.png" class="card-icon-img" alt="Innovations" style="width:32px;">
             </div>
-            <h5 class="fw-bold text-dark">In-House Innovation Products</h5>
-            <p class="text-muted" style="font-size:0.9rem;">We build exclusive proprietary products like HealthNaviq, demonstrating our ability to craft real-world digital solutions.</p>
+            <h5 class="fw-bold card-box-title">In-House Innovation Products</h5>
+            <p class="card-box-desc" style="font-size:0.9rem;">We build exclusive proprietary products like HealthNaviq, demonstrating our ability to craft real-world digital solutions.</p>
           </div>
         </div>
       </div>
@@ -229,18 +239,18 @@
   </section>
 
   <!-- COMPARISON SECTION -->
-  <section class="py-5" style="background-color: #f8fafc;">
+  <section class="comparison-section py-5" style="background-color: #f8fafc;">
     <div class="container py-3">
       <div class="text-center max-w-700 mx-auto mb-5">
         <span class="badge mb-2" style="background:rgba(22,163,74,0.1); color:#16a34a; padding:6px 14px; border-radius:20px; font-weight:700;">THE DIFFERENCE</span>
-        <h2 style="font-size: 2.2rem; font-weight: 800; color:#0f172a;">Legacy IT Vendors vs. Netlink Partnership</h2>
+        <h2 style="font-size: 2.2rem; font-weight: 800;">Legacy IT Vendors vs. Netlink Partnership</h2>
       </div>
 
       <div class="row g-4 align-items-stretch">
         <div class="col-md-6">
           <div class="p-4 rounded-4 bg-white border h-100 shadow-sm">
             <h4 class="fw-bold text-danger mb-4"><i class="fa-solid fa-circle-xmark me-2"></i>Traditional IT Vendors</h4>
-            <ul class="list-unstyled d-flex flex-column gap-3 mb-0" style="font-size:0.95rem; color:#475569;">
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0" style="font-size:0.95rem;">
               <li class="d-flex align-items-start gap-2"><i class="fa-solid fa-xmark text-danger mt-1"></i> Multiple fragmented vendors for hardware, software, and website.</li>
               <li class="d-flex align-items-start gap-2"><i class="fa-solid fa-xmark text-danger mt-1"></i> No accountability when systems disconnect or crash.</li>
               <li class="d-flex align-items-start gap-2"><i class="fa-solid fa-xmark text-danger mt-1"></i> One-size-fits-all software that doesn't match your business workflow.</li>
@@ -253,7 +263,7 @@
         <div class="col-md-6">
           <div class="p-4 rounded-4 bg-white border border-success h-100 shadow" style="border-width:2px !important;">
             <h4 class="fw-bold text-success mb-4"><i class="fa-solid fa-circle-check me-2"></i>The Netlink Advantage</h4>
-            <ul class="list-unstyled d-flex flex-column gap-3 mb-0" style="font-size:0.95rem; color:#1e293b;">
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0" style="font-size:0.95rem;">
               <li class="d-flex align-items-start gap-2"><i class="fa-solid fa-check text-success mt-1"></i> <strong>Single Point of Contact:</strong> Hardware, ERP, CRM, Web & Advisory under one roof.</li>
               <li class="d-flex align-items-start gap-2"><i class="fa-solid fa-check text-success mt-1"></i> <strong>Full Ownership:</strong> End-to-end responsibility for seamless integration.</li>
               <li class="d-flex align-items-start gap-2"><i class="fa-solid fa-check text-success mt-1"></i> <strong>Custom Tailored:</strong> Solutions designed around your exact operational needs.</li>
@@ -325,7 +335,7 @@
       <div class="footer-col">
         <h4>Solutions</h4>
         <ul>
-          <li><a href="front.html">Hardware & Infrastructure</a></li>
+          <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
           <li><a href="software.html">Software & Digital Solutions</a></li>
           <li><a href="advisory.html">Digital Growth & Advisory</a></li>
           <li><a href="crm.html">CRM Solutions</a></li>

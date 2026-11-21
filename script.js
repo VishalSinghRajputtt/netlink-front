@@ -349,6 +349,7 @@ if (sliderTrack) {
     // Carousel Functionality
 document.addEventListener('DOMContentLoaded', function() {
     const track = document.getElementById('carouselTrack');
+    if (!track) return;
     const slides = track.querySelectorAll('.carousel-slide');
     const dots = document.querySelectorAll('.dot');
     const prevBtn = document.getElementById('carouselPrev');
@@ -538,6 +539,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 document.addEventListener('DOMContentLoaded', function() {
     const track = document.getElementById('studioTrack');
+    if (!track) return;
     const slides = track.querySelectorAll('.carousel-slide');
     const dots = document.querySelectorAll('#studioDots .studio-dot');
     const prevBtn = document.getElementById('studioPrev');
@@ -684,7 +686,6 @@ document.addEventListener('DOMContentLoaded', function() {
             hero.appendChild(field);
         }
     });
-});
 
-    console.log('Studio carousel (card‑by‑card) ready');
+    console.log('Netlink interactive scripts ready');
 });

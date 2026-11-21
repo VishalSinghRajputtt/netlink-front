@@ -19,24 +19,39 @@
   <!-- AOS & Animate.css Libraries -->
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Custom Stylesheet -->
+  <!-- Custom Stylesheets & Theme Engine -->
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script src="theme-toggle.js"></script>
 </head>
 <body>
 
   <!-- 1. Header Navbar -->
   <nav class="navbar navbar-expand-lg navbar-header sticky-top">
-    <div class="container">
+    <div class="container d-flex align-items-center justify-content-between">
       <a class="navbar-brand" href="front.html">
-        <img src="logo.png" alt="Netlink IT Consultancy Logo" class="header-logo">
+        <img src="logo.png" alt="Netlink IT Consultancy Logo" class="header-logo logo-img">
       </a>
 
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavbar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <!-- Theme Toggle Switch (Dark / Light) -->
+        <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+          <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" onclick="toggleTheme()">
+            <i class="fa-solid fa-sun theme-icon-sun"></i>
+            <i class="fa-solid fa-moon theme-icon-moon"></i>
+            <span class="theme-slider-thumb"></span>
+          </button>
+        </div>
 
-      <div class="collapse navbar-collapse" id="siteNavbar">
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="siteNavbar">
         <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-lg-center">
           <li class="nav-item">
             <a class="nav-link" href="front.html">Home</a>
@@ -44,7 +59,7 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle active text-green fw-bold" href="#" data-bs-toggle="dropdown">Solutions</a>
             <ul class="dropdown-menu border-0 shadow-sm">
-              <li><a class="dropdown-item" href="front.html">Hardware & Infrastructure</a></li>
+              <li><a class="dropdown-item" href="hardware.html">Hardware &amp; Infrastructure</a></li>
               <li><a class="dropdown-item" href="software.html">Software & Digital Solutions</a></li>
               <li><a class="dropdown-item active text-green" href="advisory.html">Digital Growth & Technology Advisory</a></li>
               <li><a class="dropdown-item" href="crm.html">CRM Solutions</a></li>
@@ -640,7 +655,7 @@
         <div class="col-lg-4 col-md-6">
           <h5 class="footer-col-title">Solutions</h5>
           <ul class="footer-menu-links">
-            <li><a href="front.html">Hardware & Infrastructure</a></li>
+            <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
             <li><a href="software.html">Software & Digital Solutions</a></li>
             <li><a href="advisory.html">Digital Growth & Technology Advisory</a></li>
             <li><a href="crm.html">CRM Solutions</a></li>
