@@ -15,8 +15,6 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="theme-dark.css">
-    <script src="theme-toggle.js"></script>
 
     <style>
         /* Dedicated Hardware Page Custom Styles */
@@ -287,177 +285,150 @@
         }
 
         /* Product Grid */
+        /* Products Catalog Grid (3-Column Layout Matching Screenshots 2 & 3) */
         .hw-products-section {
-            padding: 50px 8% 80px;
+            padding: 70px 8% 90px;
             background: #f8fafc;
         }
 
         .hw-section-header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
 
         .hw-section-tag {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 800;
-            color: var(--hw-green);
+            color: var(--hw-green, #16a34a);
             text-transform: uppercase;
-            letter-spacing: 1.2px;
-            display: block;
-            margin-bottom: 6px;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 4px 14px;
+            background: rgba(22, 163, 74, 0.08);
+            border-radius: 20px;
         }
 
         .hw-section-header h2 {
-            font-size: 32px;
+            font-size: 34px;
             font-weight: 800;
-            color: var(--hw-dark);
-            letter-spacing: -0.3px;
+            color: var(--hw-dark, #0f172a);
+            letter-spacing: -0.4px;
+            margin-bottom: 10px;
         }
 
         .hw-section-header p {
-            font-size: 14.5px;
-            color: var(--hw-body);
-            max-width: 650px;
-            margin: 6px auto 0;
+            font-size: 15px;
+            color: var(--hw-body, #64748b);
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.6;
         }
 
         .hw-products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 26px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1280px;
+            margin: 0 auto;
         }
 
         .hw-product-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
+            border: 1px solid #eef2f6;
+            border-radius: 18px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-        }
-
-        .hw-product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
-            border-color: #cbd5e1;
-        }
-
-        /* Full image - NO padding, NO margin, NO gap on 4 sides */
-        .hw-card-img-wrap {
-            height: 195px;
-            width: 100%;
-            padding: 0 !important;
-            margin: 0 !important;
-            background: #0f172a;
-            position: relative;
-            overflow: hidden;
-            display: block;
-        }
-
-        .hw-card-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .hw-product-card:hover .hw-card-img-wrap img {
-            transform: scale(1.06);
-        }
-
-        .hw-card-badge {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            z-index: 2;
-            padding: 4px 10px;
-            border-radius: 6px;
-            background: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(6px);
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-
-        .hw-card-body {
-            padding: 18px 20px 20px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .hw-card-body h3 {
-            font-size: 17px;
-            font-weight: 800;
-            color: var(--hw-dark);
-            margin-bottom: 8px;
-            line-height: 1.35;
-        }
-
-        .hw-card-body p.card-desc {
-            font-size: 13.5px;
-            color: var(--hw-body);
-            line-height: 1.5;
-            margin-bottom: 16px;
-            flex: 1;
-        }
-
-        .hw-card-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: auto;
-            border-top: 1px solid #f1f5f9;
-            padding-top: 14px;
-        }
-
-        .hw-btn-inquire {
-            flex: 1;
-            padding: 9px 14px;
-            background: var(--hw-green);
-            color: #ffffff !important;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            text-align: center;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.25s ease;
-            border: none;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
             cursor: pointer;
         }
 
-        .hw-btn-inquire:hover {
-            background: var(--hw-green-dark);
-            transform: translateY(-1px);
-        }
-
-        .hw-btn-wa {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            background: #25d366;
-            color: #ffffff !important;
-            display: inline-flex;
+        .hw-card-img-wrap {
+            height: 220px;
+            width: 100%;
+            background: #f8fafc;
+            display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 17px;
-            transition: transform 0.2s ease;
-            flex-shrink: 0;
-            text-decoration: none;
+            padding: 18px 22px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid #f1f5f9;
         }
 
-        .hw-btn-wa:hover {
+        .hw-card-img-wrap img {
+            max-height: 184px;
+            max-width: 90%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hw-card-img-wrap.hw-img-cover {
+            padding: 0;
+        }
+
+        .hw-card-img-wrap.hw-img-cover img {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+
+        .hw-card-body {
+            padding: 26px 28px 30px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            background-color: #ffffff;
+            transition: background-color 0.25s ease;
+        }
+
+        .hw-card-body h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--hw-dark, #0f172a);
+            margin-bottom: 10px;
+            line-height: 1.35;
+            transition: color 0.25s ease;
+        }
+
+        .hw-card-body p {
+            font-size: 14px;
+            color: var(--hw-body, #64748b);
+            line-height: 1.6;
+            margin-bottom: 0;
+            font-style: italic;
+            transition: color 0.25s ease;
+        }
+
+        /* Hover Effect (Exact 1:1 Match to Screenshot 3) */
+        .hw-product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(22, 163, 74, 0.18), 0 4px 16px rgba(0, 0, 0, 0.04);
+            border-color: rgba(22, 163, 74, 0.4);
+        }
+
+        .hw-product-card:hover .hw-card-img-wrap img {
             transform: scale(1.08);
+        }
+
+        .hw-product-card:hover .hw-card-body {
+            background-color: #16a34a !important;
+        }
+
+        .hw-product-card:hover .hw-card-body h3 {
+            color: #ffffff !important;
+        }
+
+        .hw-product-card:hover .hw-card-body p {
+            color: rgba(255, 255, 255, 0.95) !important;
         }
 
                 /* Ultra-Modern Brand Showcase Section */
@@ -597,19 +568,19 @@
             align-items: center;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 30px;
+            gap: 12px;
+            margin-bottom: 35px;
             position: relative;
             z-index: 2;
         }
 
         .hw-brand-tab {
-            padding: 9px 22px;
-            border-radius: 30px;
-            border: 1px solid #1e293b;
-            background: #0f172a;
-            color: #94a3b8;
-            font-size: 13px;
+            padding: 10px 22px;
+            border-radius: 40px;
+            border: 1px solid rgba(85, 216, 51, 0.2);
+            background: #111a16;
+            color: #AAB5AE;
+            font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.25s ease;
@@ -620,73 +591,76 @@
 
         .hw-brand-tab:hover {
             color: #ffffff;
-            border-color: rgba(34, 197, 94, 0.4);
-            background: #172338;
+            border-color: #55D833;
+            background: #172820;
         }
 
         .hw-brand-tab.active {
-            background: var(--hw-green);
-            color: #ffffff;
-            border-color: var(--hw-green);
-            box-shadow: 0 4px 16px rgba(32, 150, 71, 0.35);
+            background: #55D833;
+            color: #07110F;
+            border-color: #55D833;
+            box-shadow: 0 4px 18px rgba(85, 216, 51, 0.4);
         }
 
-        /* 6-Column High-Density Compact Grid */
+        /* 4-Column Connected Matrix Grid (Matching Screenshots 1 & 2) */
         .hw-brands-grid {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 14px;
-            max-width: 1200px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            overflow: hidden;
+            max-width: 1080px;
             margin: 0 auto 40px;
             position: relative;
             z-index: 2;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
         }
 
         .hw-brand-card {
-            height: 84px;
-            background: rgba(255, 255, 255, 0.035);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
+            min-height: 125px;
+            background: #0f1513;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 18px;
-            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 18px 25px;
+            transition: all 0.25s ease;
             position: relative;
-            backdrop-filter: blur(8px);
         }
 
         .hw-brand-card:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(34, 197, 94, 0.6);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.6), 0 0 18px rgba(34, 197, 94, 0.22);
+            background: #15241d;
+            box-shadow: inset 0 0 25px rgba(85, 216, 51, 0.18);
+            z-index: 2;
         }
 
         .hw-brand-card img {
-            max-height: 48px;
-            max-width: 86%;
+            max-height: 52px;
+            max-width: 82%;
             width: auto;
             height: auto;
             object-fit: contain;
             display: block;
-            transition: transform 0.28s ease;
+            transition: transform 0.25s ease;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
         }
 
         .hw-brand-card:hover img {
-            transform: scale(1.1);
+            transform: scale(1.08);
         }
 
         .hw-brand-more {
-            color: #94a3b8;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            color: #889690;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
             transition: color 0.2s ease;
         }
 
         .hw-brand-card:hover .hw-brand-more {
-            color: #22c55e;
+            color: #55D833;
+            text-shadow: 0 0 10px rgba(85, 216, 51, 0.5);
         }
 
         /* Bottom Trust Badges */
@@ -752,19 +726,23 @@
         @media (max-width: 991px) {
             .hw-hero h1 { font-size: 32px; }
             .hw-hero { padding: 40px 6%; }
-            .hw-products-section { padding: 40px 6%; }
+            .hw-products-section { padding: 50px 6%; }
+            .hw-products-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
             .hw-brands-section { padding: 50px 6%; }
-            .hw-filter-section { top: 68px; padding: 15px 6% 8px; }
-            .hw-brands-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .hw-brands-grid { grid-template-columns: repeat(3, 1fr); gap: 1px; }
             .hw-hero-floating-badge.badge-bottom { left: 10px; }
         }
 
         @media (max-width: 640px) {
+            .hw-products-grid { grid-template-columns: 1fr; gap: 20px; }
+            .hw-card-img-wrap { height: 200px; }
             .hw-brands-grid { grid-template-columns: repeat(2, 1fr); }
             .hw-hero-visual-img { height: 210px; }
             .hw-hero-floating-badge { font-size: 11px; padding: 6px 10px; }
         }
     </style>
+    <link rel="stylesheet" href="theme-dark.css">
+    <script src="theme-toggle.js"></script>
 </head>
 
 <body>
@@ -792,7 +770,7 @@
             </li>
             <li><a href="index.html">Innovations</a></li>
             <li><a href="why-netlink.html">Why Netlink</a></li>
-            <li><a href="front.html#contact">Contact</a></li>
+            <li><a href="contact.html">Contact</a></li>
         </ul>
 
         <div class="header-right">
@@ -838,7 +816,7 @@
             <li><a href="website-development.html">Website Development</a></li>
             <li><a href="index.html">Innovations</a></li>
             <li><a href="why-netlink.html">Why Netlink</a></li>
-            <li><a href="front.html#contact">Contact</a></li>
+            <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="sidebar-action">
             <div class="sidebar-theme-toggle">
@@ -915,32 +893,8 @@
         </div>
     </section>
 
-    <!-- FILTER TABS -->
-    <div class="hw-filter-section" id="productsCatalog">
-        <div class="hw-filter-bar">
-            <button class="hw-filter-btn active" onclick="filterHardware('all', this)">
-                <i class="fa-solid fa-border-all"></i> All Products (16)
-            </button>
-            <button class="hw-filter-btn" onclick="filterHardware('computing', this)">
-                <i class="fa-solid fa-laptop"></i> Computers & Workstations
-            </button>
-            <button class="hw-filter-btn" onclick="filterHardware('servers', this)">
-                <i class="fa-solid fa-server"></i> Servers & Storage
-            </button>
-            <button class="hw-filter-btn" onclick="filterHardware('networking', this)">
-                <i class="fa-solid fa-network-wired"></i> Networking & Security
-            </button>
-            <button class="hw-filter-btn" onclick="filterHardware('cctv', this)">
-                <i class="fa-solid fa-video"></i> CCTV & Surveillance
-            </button>
-            <button class="hw-filter-btn" onclick="filterHardware('peripherals', this)">
-                <i class="fa-solid fa-print"></i> Displays, Printers & Peripherals
-            </button>
-        </div>
-    </div>
-
-    <!-- PRODUCTS CATALOG GRID -->
-    <section class="hw-products-section">
+    <!-- PRODUCTS CATALOG GRID (16 Products Matching Reference Image 2 & 3) -->
+    <section class="hw-products-section" id="hardwareProducts">
         <div class="hw-section-header">
             <span class="hw-section-tag">PRODUCTS & SOLUTIONS CATALOG</span>
             <h2>Tailored Technology Hardware for Every Business Scale</h2>
@@ -950,322 +904,178 @@
         <div class="hw-products-grid" id="hardwareGrid">
 
             <!-- 1. Servers -->
-            <div class="hw-product-card" data-category="servers">
+            <div class="hw-product-card">
                 <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Enterprise Infrastructure</span>
-                    <img src="images/hardware/server.png" alt="Enterprise Rack & Tower Servers">
+                    <img src="images/hardware/server.png?v=2" alt="Servers">
                 </div>
                 <div class="hw-card-body">
-                    <h3>Enterprise Rack & Tower Servers</h3>
-                    <p class="card-desc">Robust data protection, seamless multi-user virtualization, and centralized file sharing engineered for high availability.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Enterprise Servers')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Enterprise%20Servers" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <h3>Servers</h3>
+                    <p>Robust data protection, seamless multi-user virtualization, and centralized file sharing engineered for high availability.</p>
                 </div>
             </div>
 
-            <!-- 2. Commercial Desktops -->
-            <div class="hw-product-card" data-category="computing">
+            <!-- 2. Networking -->
+            <div class="hw-product-card">
                 <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Commercial Computing</span>
-                    <img src="images/hardware/desktop.png" alt="Commercial Desktop PCs">
+                    <img src="images/hardware/networking.png?v=2" alt="Networking">
                 </div>
                 <div class="hw-card-body">
-                    <h3>Commercial Desktop PCs</h3>
-                    <p class="card-desc">Reliable, durable business desktop computers tailored for continuous daily productivity in corporate offices, banks, and schools.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Commercial Desktops')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Commercial%20Desktop%20PCs" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <h3>Networking</h3>
+                    <p>We design structured networking solutions built to last for years comprising active, passive and wireless components.</p>
                 </div>
             </div>
 
-            <!-- 3. Business Laptops -->
-            <div class="hw-product-card" data-category="computing">
-                <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Mobile Productivity</span>
-                    <img src="images/hardware/laptop.png" alt="Business Laptops & Ultrabooks">
+            <!-- 3. Storage -->
+            <div class="hw-product-card">
+                <div class="hw-card-img-wrap hw-img-cover">
+                    <img src="images/hardware/storage.png?v=2" alt="Storage">
                 </div>
                 <div class="hw-card-body">
-                    <h3>Business Laptops & Ultrabooks</h3>
-                    <p class="card-desc">Sleek, rugged enterprise laptops offering military-grade durability, extended battery performance, and secure remote workforce access.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Business Laptops')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Business%20Laptops" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <h3>Storage</h3>
+                    <p>Data Centers, DR Solutions, NAS, SAN, and Enterprise Hybrid Cloud Storage.</p>
                 </div>
             </div>
 
-            <!-- 4. High-Performance Workstations -->
-            <div class="hw-product-card" data-category="computing">
+            <!-- 4. Laptops -->
+            <div class="hw-product-card">
                 <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Pro Performance</span>
-                    <img src="images/hardware/workstation.png" alt="High-Performance Workstations">
+                    <img src="images/hardware/laptop.png?v=2" alt="Laptops">
                 </div>
                 <div class="hw-card-body">
-                    <h3>High-Performance Workstations</h3>
-                    <p class="card-desc">Custom-configured workstations built specifically for 3D architects, CAD/CAM engineers, video rendering, and heavy AI workloads.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Workstations')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Workstations" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <h3>Laptops</h3>
+                    <p>Whether you're a student, professional, or large corporate, our experts help you find the perfect device balancing performance, portability and budget.</p>
                 </div>
             </div>
 
-            <!-- 5. Assembled PCs -->
-            <div class="hw-product-card" data-category="computing">
+            <!-- 5. Desktops -->
+            <div class="hw-product-card">
                 <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Custom Configured</span>
-                    <img src="images/hardware/assembled-pc.png" alt="Custom Assembled PCs">
+                    <img src="images/hardware/desktop.png?v=2" alt="Desktops">
                 </div>
                 <div class="hw-card-body">
-                    <h3>Custom Assembled PCs</h3>
-                    <p class="card-desc">Hand-built on-site by certified Netlink technicians with tested component matching for peak efficiency and flexible budget requirements.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Custom Assembled PCs')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Assembled%20PCs" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <h3>Desktops</h3>
+                    <p>Our custom desktop PCs provide the power and performance to meet business and home computing demands while saving you money.</p>
                 </div>
             </div>
 
-            <!-- 6. Structured Networking -->
-            <div class="hw-product-card" data-category="networking">
+            <!-- 6. Workstations -->
+            <div class="hw-product-card">
                 <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Connectivity</span>
-                    <img src="images/hardware/networking.png" alt="Structured Networking & Switches">
+                    <img src="images/hardware/workstation.png?v=2" alt="Workstations">
                 </div>
                 <div class="hw-card-body">
-                    <h3>Structured Networking & Switches</h3>
-                    <p class="card-desc">End-to-end active and passive network cabling, Gigabit Managed/PoE switches, patch panels, and server racks built to last for years.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Networking Solutions')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Networking%20Solutions" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <h3>Workstations</h3>
+                    <p>High-Performance Workstations designed for designers, architects, engineers, AI applications, and rendering—built to deliver speed and reliability.</p>
                 </div>
             </div>
 
-            <!-- 7. Data Center & NAS Storage -->
-            <div class="hw-product-card" data-category="servers">
+            <!-- 7. Printers -->
+            <div class="hw-product-card">
                 <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Storage & Backup</span>
-                    <img src="images/hardware/storage.png" alt="Data Center & NAS Storage">
+                    <img src="images/hardware/printer.png?v=2" alt="Printers">
                 </div>
                 <div class="hw-card-body">
-                    <h3>Data Center & NAS Storage</h3>
-                    <p class="card-desc">Centralized multi-bay Network Attached Storage (NAS), SAN arrays, automated disaster recovery (DR), and local hybrid cloud backups.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('NAS & Data Storage')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20NAS%20and%20Data%20Storage" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <h3>Printers</h3>
+                    <p>For home and office use from Basic to Advanced Multifunction Machines; Ink Tank, Thermal & Label printer models from trusted brands.</p>
                 </div>
             </div>
 
-            <!-- 8. NextGen Firewalls -->
-            <div class="hw-product-card" data-category="networking">
-                <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Cyber Defense</span>
-                    <img src="images/hardware/firewall.png" alt="NextGen Firewall & Security">
+            <!-- 8. Commercial Displays -->
+            <div class="hw-product-card">
+                <div class="hw-card-img-wrap hw-img-cover">
+                    <img src="images/hardware/commercial-display.png?v=2" alt="Commercial Displays">
                 </div>
                 <div class="hw-card-body">
-                    <h3>NextGen Firewall & Endpoint Security</h3>
-                    <p class="card-desc">Enterprise hardware perimeter firewalls guarding against intrusions, unauthorized external access, malware, and bandwidth abuse.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Firewall & Security')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Firewall%20and%20Security" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <h3>Commercial Displays</h3>
+                    <p>We offer NextGen commercial display products for every need, from digital signage to interactive touchscreen panels.</p>
                 </div>
             </div>
 
-            <!-- 9. CCTV & AI Surveillance -->
-            <div class="hw-product-card" data-category="cctv">
+            <!-- 9. Monitors -->
+            <div class="hw-product-card">
                 <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Smart Security</span>
-                    <img src="images/hardware/cctv-system.png" alt="CCTV & AI Surveillance Systems">
+                    <img src="images/hardware/monitor.png?v=2" alt="Monitors">
                 </div>
                 <div class="hw-card-body">
-                    <h3>CCTV & AI Surveillance Systems</h3>
-                    <p class="card-desc">High-definition IP surveillance cameras with ColorVu night vision, smart AI motion detection, NVR storage, and mobile remote monitoring.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('CCTV Surveillance')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20CCTV%20Surveillance" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <h3>Monitors</h3>
+                    <p>High quality monitors customized to your usage needs—graphic design, business productivity, home office, and entertainment.</p>
                 </div>
             </div>
 
-            <!-- 10. Biometric Attendance -->
-            <div class="hw-product-card" data-category="cctv">
+            <!-- 10. Assembled PCs -->
+            <div class="hw-product-card">
                 <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Workforce Access</span>
-                    <img src="images/hardware/biometric-attendance.png" alt="Biometric Attendance & Access Control">
+                    <img src="images/hardware/assembled-pc.png?v=2" alt="Assembled PCs">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Assembled PCs</h3>
+                    <p>Our expert team hand-builds custom desktop and workstations tuned to your exact specifications, tested components, and performance needs.</p>
+                </div>
+            </div>
+
+            <!-- 11. Accessories -->
+            <div class="hw-product-card">
+                <div class="hw-card-img-wrap">
+                    <img src="images/hardware/accessories.png?v=2" alt="Accessories">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Accessories</h3>
+                    <p>Wide range of IT peripherals from leading brands including keyboards, mouse, webcams, pen drives, UPS power backups, and adapters.</p>
+                </div>
+            </div>
+
+            <!-- 12. CCTV & Surveillance -->
+            <div class="hw-product-card">
+                <div class="hw-card-img-wrap">
+                    <img src="images/hardware/cctv-system.png?v=2" alt="CCTV & Surveillance">
+                </div>
+                <div class="hw-card-body">
+                    <h3>CCTV & Surveillance</h3>
+                    <p>Protect amenities, assets, and people with tailored VMS, smart AI motion detection, and intrusion detection solutions.</p>
+                </div>
+            </div>
+
+            <!-- 13. Voice & Telephony Solution -->
+            <div class="hw-product-card">
+                <div class="hw-card-img-wrap">
+                    <img src="images/hardware/telephony.png?v=2" alt="Voice & Telephony Solution">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Voice & Telephony Solution</h3>
+                    <p>Comprehensive communication systems, from EPABX to VoIP PBX to Call Center Solutions keeping office branches connected.</p>
+                </div>
+            </div>
+
+            <!-- 14. Firewall & Endpoint Security -->
+            <div class="hw-product-card">
+                <div class="hw-card-img-wrap">
+                    <img src="images/hardware/firewall.png?v=2" alt="Firewall & Endpoint Security">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Firewall & Endpoint Security</h3>
+                    <p>We integrate customized firewall solutions & provide IT Compliance services for infrastructure, data security & intrusion protection.</p>
+                </div>
+            </div>
+
+            <!-- 15. Biometric Attendance & Access -->
+            <div class="hw-product-card">
+                <div class="hw-card-img-wrap hw-img-cover">
+                    <img src="images/hardware/biometric-attendance.png?v=2" alt="Biometric Attendance & Access Control">
                 </div>
                 <div class="hw-card-body">
                     <h3>Biometric Attendance & Access Control</h3>
-                    <p class="card-desc">Fingerprint, facial recognition, and RFID card access terminals seamlessly connected with payroll, door locks, and shift software.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Biometric Attendance')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Biometric%20Attendance" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <p>Fingerprint, facial recognition, and RFID card access terminals seamlessly connected with payroll, door locks, and shift software.</p>
                 </div>
             </div>
 
-            <!-- 11. Video Door Phone -->
-            <div class="hw-product-card" data-category="cctv">
+            <!-- 16. Smart Video Door Phone Systems -->
+            <div class="hw-product-card">
                 <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Premise Protection</span>
-                    <img src="images/hardware/video-door-phone.png" alt="Video Door Phone Systems">
+                    <img src="images/hardware/video-door-phone.png?v=2" alt="Smart Video Door Phone Systems">
                 </div>
                 <div class="hw-card-body">
                     <h3>Smart Video Door Phone Systems</h3>
-                    <p class="card-desc">Interactive audio-visual intercoms with touch indoor screens and mobile doorbell routing for executive offices, bungalows, and cabins.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Video Door Phone')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Video%20Door%20Phone" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 12. Commercial Printers -->
-            <div class="hw-product-card" data-category="peripherals">
-                <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Document Solutions</span>
-                    <img src="images/hardware/printer.png" alt="Commercial Laser & InkTank Printers">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Multi-Function Laser & InkTank Printers</h3>
-                    <p class="card-desc">Heavy-duty commercial all-in-one printers (Print, Scan, Copy) designed for low per-page operating costs and high monthly print duty cycles.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Printers & Scanners')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Commercial%20Printers" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 13. Commercial Displays -->
-            <div class="hw-product-card" data-category="peripherals">
-                <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Visual Collaboration</span>
-                    <img src="images/hardware/commercial-display.png" alt="Commercial Interactive Displays">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Commercial Interactive Displays</h3>
-                    <p class="card-desc">Next-generation touch interactive flat panels for boardrooms, hybrid meetings, conference presentations, and interactive training.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Commercial Displays')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Commercial%20Displays" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 14. Monitors -->
-            <div class="hw-product-card" data-category="peripherals">
-                <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Ergonomic Visuals</span>
-                    <img src="images/hardware/monitor.png" alt="Professional Business Monitors">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Professional Business Monitors</h3>
-                    <p class="card-desc">Flicker-free, color-calibrated Full HD and 2K monitors with height-adjustable ergonomic stands to protect eyes during long workdays.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Business Monitors')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Business%20Monitors" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 15. Voice & Telephony -->
-            <div class="hw-product-card" data-category="networking">
-                <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Voice Communication</span>
-                    <img src="images/hardware/telephony.png" alt="EPABX & Voice Telephony">
-                </div>
-                <div class="hw-card-body">
-                    <h3>EPABX & Voice Telephony Solutions</h3>
-                    <p class="card-desc">Enterprise intercom systems, digital IP PBX, and multi-line communication switches keeping office branches connected seamlessly.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('Telephony Solutions')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20Telephony%20Solutions" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 16. IT Accessories & Peripherals -->
-            <div class="hw-product-card" data-category="peripherals">
-                <div class="hw-card-img-wrap">
-                    <span class="hw-card-badge">Genuine Parts</span>
-                    <img src="images/hardware/accessories.png" alt="IT Accessories & Peripherals">
-                </div>
-                <div class="hw-card-body">
-                    <h3>IT Accessories & Genuine Peripherals</h3>
-                    <p class="card-desc">Certified keyboards, ergonomic mice, online UPS power backups, external hard drives, webcams, and genuine replacement parts.</p>
-                    <div class="hw-card-actions">
-                        <button class="hw-btn-inquire" onclick="openInquiryModal('IT Accessories')">
-                            <span>Inquire Now</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20am%20inquiring%20about%20IT%20Accessories" target="_blank" class="hw-btn-wa" title="WhatsApp Chat">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
+                    <p>Interactive audio-visual intercoms with touch indoor screens and mobile doorbell routing for premises, executive cabins, and offices.</p>
                 </div>
             </div>
 
@@ -1281,7 +1091,7 @@
             <p>We partner with premier global OEMs to deliver genuine, certified enterprise hardware, computing workstations, structured networks, and AI surveillance systems.</p>
         </div>
 
-        <!-- <div class="hw-brand-tabs">
+        <div class="hw-brand-tabs">
             <button class="hw-brand-tab active" onclick="switchBrandTab('all', this)">
                 <i class="fa-solid fa-layer-group"></i> All Partners (28)
             </button>
@@ -1291,7 +1101,7 @@
             <button class="hw-brand-tab" onclick="switchBrandTab('security', this)">
                 <i class="fa-solid fa-shield-halved"></i> CCTV & Security (12)
             </button>
-        </div> -->
+        </div>
 
         <div class="hw-brands-grid">
             <!-- IT & Computing Brands (16 Cards matching Screenshot 2) -->
@@ -1341,7 +1151,7 @@
                 <img src="images/brands/client-15.png" alt="Microsoft">
             </div>
             <div class="hw-brand-card" data-brand-category="it" title="Many More IT Brands">
-                <img src="images/brands/client-16.png" alt="Many More IT Brands">
+                <span class="hw-brand-more">Many More...</span>
             </div>
 
             <!-- CCTV, Biometrics & Security Brands (12 Cards matching Screenshot 1) -->
@@ -1563,7 +1373,7 @@
                     <li><a href="front.html">Home</a></li>
                     <li><a href="why-netlink.html">Why Netlink</a></li>
                     <li><a href="index.html">Innovations</a></li>
-                    <li><a href="front.html#contact">Contact Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
                 </ul>
             </div>
 
@@ -1612,21 +1422,6 @@
             });
         }
 
-        // 1. Hardware Category Filter
-        function filterHardware(category, btnElement) {
-            // Update active button state
-            document.querySelectorAll('.hw-filter-btn').forEach(btn => btn.classList.remove('active'));
-            if (btnElement) btnElement.classList.add('active');
-
-            const cards = document.querySelectorAll('.hw-product-card');
-            cards.forEach(card => {
-                if (category === 'all' || card.getAttribute('data-category') === category) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
 
         // 2. Accordion Toggle
         const accHeaders = document.querySelectorAll('.accordion-header');

@@ -85,8 +85,10 @@
   .nav-links {
       display: flex;
       list-style: none;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
+      margin: 0;
+      padding: 0;
   }
 
   .nav-links a {
@@ -94,6 +96,10 @@
       font-weight: 500;
       color: var(--text-dark);
       transition: var(--transition);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
   }
 
   .nav-links a:hover {
@@ -638,16 +644,17 @@
   }
 
   .sol-card h4 {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       margin-bottom: 8px;
-      color: var(--dark-blue);
+      color: var(--primary-green);
+      transition: color 0.25s ease;
   }
 
   .sol-card p {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.4;
+      font-size: 11.5px;
+      color: #0f172a;
+      line-height: 1.45;
   }
 
 /* --- Ecosystem / Modern Office Showcase Section --- */
@@ -859,6 +866,60 @@
     background: #0284c7;
 }
 
+.eco-social-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.eco-social-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eco-social-label i {
+    color: var(--primary-green);
+}
+
+.eco-social-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eco-social-links a {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.eco-social-links a:hover {
+    background: var(--primary-green);
+    border-color: var(--primary-green);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
 /* --- Middle Column: 5 Department Cards --- */
 .eco-cards-col {
     flex: 0.95;
@@ -965,12 +1026,18 @@
 }
 
 .eco-feature-icon {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 12px;
+    background: rgba(22, 163, 74, 0.1);
+    border: 1px solid rgba(22, 163, 74, 0.22);
+    color: var(--primary-green);
+    font-size: 20px;
+    transition: all 0.25s ease;
 }
 
 .eco-feature-icon img {

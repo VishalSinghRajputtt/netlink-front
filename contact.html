@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Contact Us | Netlink IT Consultancy Private Limited</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Dedicated Contact Page Styles (Light Mode base; Dark Mode overridden cleanly in theme-dark.css) */
+        .contact-hero {
+            padding: 60px 8% 50px;
+            background: radial-gradient(circle at 85% 20%, rgba(22, 163, 74, 0.08), transparent 45%), linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .contact-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        .contact-breadcrumb a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-breadcrumb a:hover {
+            color: #16a34a;
+        }
+
+        .contact-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(22, 163, 74, 0.08);
+            border: 1px solid rgba(22, 163, 74, 0.22);
+            color: #16a34a;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .contact-hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+            max-width: 780px;
+            margin: 0 auto 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .contact-hero h1 span {
+            color: #16a34a;
+        }
+
+        .contact-hero p {
+            font-size: 15.5px;
+            color: #475569;
+            max-width: 660px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Info Quick Cards Row */
+        .contact-info-strip {
+            padding: 50px 8% 20px;
+            background: #f8fafc;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .contact-info-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(22, 163, 74, 0.4);
+            box-shadow: 0 12px 28px rgba(22, 163, 74, 0.12);
+        }
+
+        .contact-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(22, 163, 74, 0.1);
+            border: 1px solid rgba(22, 163, 74, 0.22);
+            color: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .contact-info-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .contact-info-card p,
+        .contact-info-card a {
+            font-size: 13.5px;
+            color: #475569;
+            line-height: 1.55;
+            margin: 0;
+            text-decoration: none;
+        }
+
+        .contact-info-card a:hover {
+            color: #16a34a;
+        }
+
+        /* Main Contact Form + Map Split Section */
+        .contact-main-section {
+            padding: 40px 8% 80px;
+            background: #f8fafc;
+        }
+
+        .contact-main-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            max-width: 1320px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+
+        .contact-form-panel,
+        .contact-side-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 36px 38px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+        }
+
+        .contact-panel-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #16a34a;
+            background: rgba(22, 163, 74, 0.08);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .contact-form-panel h2,
+        .contact-side-panel h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .contact-panel-sub {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0 0 24px;
+            line-height: 1.55;
+        }
+
+        .contact-page-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-page-form .form-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .contact-page-form label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .contact-page-form label .required {
+            color: #ef4444;
+        }
+
+        .contact-page-form input,
+        .contact-page-form select,
+        .contact-page-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 14px;
+            color: #0f172a;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .contact-page-form input:focus,
+        .contact-page-form select:focus,
+        .contact-page-form textarea:focus {
+            border-color: #16a34a;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+        }
+
+        .contact-submit-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .contact-success-box {
+            display: none;
+            margin-top: 16px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            background: #ecfdf5;
+            border: 1.5px solid #16a34a;
+            color: #065f46;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .contact-side-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .contact-map-wrap {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            height: 270px;
+            background: #e2e8f0;
+        }
+
+        .contact-map-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .contact-direct-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .direct-channel-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            text-decoration: none;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.25s ease;
+        }
+
+        .direct-channel-btn:hover {
+            border-color: #16a34a;
+            background: #f0fdf4;
+            color: #16a34a;
+            transform: translateX(4px);
+        }
+
+        .direct-channel-btn span {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .direct-channel-btn i.channel-ico {
+            font-size: 18px;
+            color: #16a34a;
+        }
+
+        @media (max-width: 1024px) {
+            .contact-info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contact-main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .contact-hero h1 {
+                font-size: 30px;
+            }
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-page-form .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+            .contact-form-panel,
+            .contact-side-panel {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="theme-dark.css">
+    <script src="theme-toggle.js"></script>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <a href="front.html">
+                <img src="logo.png" alt="NETLINK Logo" class="logo-img">
+            </a>
+        </div>
+
+        <!-- Desktop Menu Links -->
+        <ul class="nav-links desktop-nav">
+            <li><a href="front.html">Home</a></li>
+            <li class="dropdown-link">
+                <a href="#">Solutions <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i></a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
+                    <li><a href="software.html">Software &amp; Digital Solutions</a></li>
+                    <li><a href="advisory.html">Digital Growth &amp; Advisory</a></li>
+                    <li><a href="crm.html">CRM Solutions</a></li>
+                    <li><a href="erp.html">ERP Solutions</a></li>
+                    <li><a href="website-development.html">Website Development</a></li>
+                </ul>
+            </li>
+            <li><a href="index.html">Innovations</a></li>
+            <li><a href="why-netlink.html">Why Netlink</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+
+        <div class="header-right">
+            <!-- Theme Toggle Switch (Dark / Light) -->
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" onclick="toggleTheme()">
+                    <i class="fa-solid fa-sun theme-icon-sun"></i>
+                    <i class="fa-solid fa-moon theme-icon-moon"></i>
+                    <span class="theme-slider-thumb"></span>
+                </button>
+            </div>
+
+            <div class="phone-no">
+                <a href="tel:+919823323456" style="text-decoration:none; color:inherit;">
+                    <i class="fa-solid fa-phone" style="color: var(--primary-green);"></i> +91 98233 23456
+                </a>
+            </div>
+            <a href="javascript:void(0)" onclick="openInquiryModal('General Consultation')" class="btn-green desktop-btn text-decoration-none">Discuss Your Requirement &rarr;</a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Off-Canvas Sidebar Overlay & Drawer -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <a href="front.html">
+                    <img src="logo.png" alt="NETLINK Logo" class="logo-img">
+                </a>
+            </div>
+            <div class="close-btn" id="closeSidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="front.html">Home</a></li>
+            <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
+            <li><a href="software.html">Software &amp; Digital Solutions</a></li>
+            <li><a href="advisory.html">Digital Growth &amp; Advisory</a></li>
+            <li><a href="crm.html">CRM Solutions</a></li>
+            <li><a href="erp.html">ERP Solutions</a></li>
+            <li><a href="website-development.html">Website Development</a></li>
+            <li><a href="index.html">Innovations</a></li>
+            <li><a href="why-netlink.html">Why Netlink</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+
+        <div class="sidebar-action">
+            <div class="sidebar-theme-toggle">
+                <span><i class="fa-solid fa-circle-half-stroke me-2"></i> Theme Mode</span>
+                <button type="button" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" onclick="toggleTheme()">
+                    <i class="fa-solid fa-sun theme-icon-sun"></i>
+                    <i class="fa-solid fa-moon theme-icon-moon"></i>
+                    <span class="theme-slider-thumb"></span>
+                </button>
+            </div>
+            <a href="javascript:void(0)" onclick="openInquiryModal('General Consultation')" class="btn-green text-decoration-none text-center">Discuss Your Requirement &rarr;</a>
+            <div class="phone-no">
+                <i class="fa-solid fa-phone" style="color: var(--primary-green);"></i> +91 98233 23456
+            </div>
+        </div>
+    </aside>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="contact-breadcrumb">
+            <a href="front.html">Home</a>
+            <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+            <span>Contact Us</span>
+        </div>
+        <div>
+            <span class="contact-hero-badge"><i class="fa-solid fa-headset"></i> Get In Touch With Netlink</span>
+        </div>
+        <h1>Let's Build Your <span>Technology Roadmap</span> Together</h1>
+        <p>Whether you need enterprise hardware &amp; CCTV infrastructure, custom ERP/CRM software, website development, or strategic IT advisory—our senior consultants are ready to assist you.</p>
+    </section>
+
+    <!-- Contact Info Cards Strip -->
+    <section class="contact-info-strip">
+        <div class="contact-info-grid">
+            <div class="contact-info-card">
+                <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <h3>Visit Our Office</h3>
+                <p>Chinnabai Road, Upper Ground, Sule Complex, Opp. S V Library, Madhumati Colony, Navsari, Gujarat 396445</p>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="contact-card-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                <h3>Call Our Advisors</h3>
+                <p><a href="tel:+919823323456"><strong>+91 98233 23456</strong></a></p>
+                <p>Direct phone support for sales, hardware quotes &amp; AMC assistance.</p>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
+                <h3>Email Us</h3>
+                <p><a href="mailto:info@netlinkitgroup.com"><strong>info@netlinkitgroup.com</strong></a></p>
+                <p>Send RFQs, project requirements, or corporate partnership inquiries.</p>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="contact-card-icon"><i class="fa-regular fa-clock"></i></div>
+                <h3>Working Hours</h3>
+                <p><strong>Monday &ndash; Saturday</strong><br>10:00 AM &ndash; 7:00 PM IST</p>
+                <p>Average response time: within 2 business hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Contact Form + Location Map Section -->
+    <section class="contact-main-section">
+        <div class="contact-main-grid">
+            <!-- Left: Contact Form -->
+            <div class="contact-form-panel">
+                <span class="contact-panel-tag"><i class="fa-solid fa-paper-plane"></i> Send a Message</span>
+                <h2>Discuss Your Requirement</h2>
+                <p class="contact-panel-sub">Fill out the details below and our dedicated department lead will reach out with a tailored consultation plan.</p>
+
+                <form class="contact-page-form" id="contactPageForm" onsubmit="handleContactSubmit(event)">
+                    <div>
+                        <label for="contactName">Your Full Name <span class="required">*</span></label>
+                        <input type="text" id="contactName" name="name" placeholder="Enter name" required>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label for="contactPhone">Phone / WhatsApp <span class="required">*</span></label>
+                            <input type="tel" id="contactPhone" name="phone" placeholder="Enter phone number" required>
+                        </div>
+                        <div>
+                            <label for="contactEmail">Work Email</label>
+                            <input type="email" id="contactEmail" name="email" placeholder="example@email.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label for="contactCompany">Company / Organization</label>
+                            <input type="text" id="contactCompany" name="company" placeholder="Enter company name">
+                        </div>
+                        <div>
+                            <label for="contactDept">Solution / Department Needed <span class="required">*</span></label>
+                            <select id="contactDept" name="department" required>
+                                <option value="General Consultation">General Consultation / Not Sure</option>
+                                <option value="Hardware & Infrastructure">Hardware &amp; Infrastructure</option>
+                                <option value="Software & Digital Solutions">Software &amp; Digital Solutions</option>
+                                <option value="ERP Solutions">ERP Solutions</option>
+                                <option value="CRM Solutions">CRM Solutions</option>
+                                <option value="Website Development">Website Development</option>
+                                <option value="Digital Growth & Advisory">Digital Growth &amp; Advisory</option>
+                                <option value="Netlink Innovations">Netlink Innovations</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="contactMessage">Project Details / Message <span class="required">*</span></label>
+                        <textarea id="contactMessage" name="message" rows="4" placeholder="Tell us about your project requirements, timeline, or hardware quantity..." required></textarea>
+                    </div>
+
+                    <div class="contact-submit-row">
+                        <button type="submit" class="btn-green" style="padding: 13px 28px;">
+                            <span>Send Message &rarr;</span>
+                        </button>
+                        <span class="form-note"><i class="fa-solid fa-lock"></i> 100% Privacy Protected</span>
+                    </div>
+
+                    <div class="contact-success-box" id="contactSuccessBox">
+                        <i class="fa-solid fa-circle-check me-2"></i>
+                        <strong>Thank you!</strong> Your inquiry has been received. Our Netlink team will connect with you within 2 business hours.
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right: Map & Instant Channels -->
+            <div class="contact-side-panel">
+                <div>
+                    <span class="contact-panel-tag"><i class="fa-solid fa-map-location-dot"></i> Office Location</span>
+                    <h2>Find Us in Navsari</h2>
+                    <p class="contact-panel-sub">Drop by for an in-person discovery meeting or connect instantly via phone, WhatsApp, or email.</p>
+
+                    <div class="contact-map-wrap">
+                        <iframe
+                            title="Netlink IT Consultancy Office Location"
+                            src="https://www.google.com/maps?q=Sule+Complex,+Madhumati+Colony,+Navsari,+Gujarat+396445&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="contact-direct-channels">
+                    <a href="https://wa.me/919823323456?text=Hi%20Netlink%2C%20I%20would%20like%20to%20discuss%20my%20business%20technology%20requirements" target="_blank" class="direct-channel-btn">
+                        <span><i class="fa-brands fa-whatsapp channel-ico"></i> Chat Directly on WhatsApp</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="tel:+919823323456" class="direct-channel-btn">
+                        <span><i class="fa-solid fa-phone channel-ico"></i> Call +91 98233 23456</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="mailto:info@netlinkitgroup.com" class="direct-channel-btn">
+                        <span><i class="fa-solid fa-envelope channel-ico"></i> info@netlinkitgroup.com</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universal Inquiry Popup Modal -->
+    <div class="inquiry-modal-overlay" id="inquiryModalOverlay" onclick="if(event.target===this) closeInquiryModal()">
+        <div class="inquiry-modal" role="dialog" aria-modal="true">
+            <button class="inquiry-modal-close" onclick="closeInquiryModal()" aria-label="Close Inquiry Form">&times;</button>
+            <div class="inquiry-modal-header">
+                <span class="inquiry-badge"><i class="fa-solid fa-bolt"></i> Quick Inquiry</span>
+                <h3>Discuss Your Requirement</h3>
+                <p>Tell us what you're looking to build or optimize. Our senior technology advisors will connect with you within 2 business hours.</p>
+            </div>
+            <form class="inquiry-form" id="universalInquiryForm" onsubmit="handleInquirySubmit(event)">
+                <div class="form-group">
+                    <label for="inqName">Your Full Name <span class="required">*</span></label>
+                    <input type="text" id="inqName" name="name" placeholder="Enter name" required>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="inqPhone">Phone / WhatsApp <span class="required">*</span></label>
+                        <input type="tel" id="inqPhone" name="phone" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inqEmail">Work Email</label>
+                        <input type="email" id="inqEmail" name="email" placeholder="example@email.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="inqDepartment">Department / Solution Needed <span class="required">*</span></label>
+                    <select id="inqDepartment" name="department" required>
+                        <option value="General Consultation">General Consultation / Not Sure</option>
+                        <option value="Website Development">Website Development</option>
+                        <option value="ERP Solutions">ERP Solutions</option>
+                        <option value="CRM Solutions">CRM Solutions</option>
+                        <option value="Custom Business Software">Custom Business Software</option>
+                        <option value="Mobile Applications">Mobile Applications</option>
+                        <option value="API & Integration Services">API &amp; Integration Services</option>
+                        <option value="Hardware & Infrastructure">Hardware &amp; Infrastructure</option>
+                        <option value="Digital Growth & Advisory">Digital Growth &amp; Advisory</option>
+                        <option value="Netlink Innovations">Netlink Innovations</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="inqMessage">Brief Description of Your Requirement</label>
+                    <textarea id="inqMessage" name="message" rows="3" placeholder="Tell us about your project timeline, current challenges or desired features..."></textarea>
+                </div>
+                <div class="form-submit-row">
+                    <button type="submit" class="btn-green form-submit-btn">
+                        <span>Submit Requirement &rarr;</span>
+                    </button>
+                    <span class="form-note"><i class="fa-solid fa-lock"></i> 100% Privacy Protected</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo mb-3">
+                    <a href="front.html">
+                        <img src="logo-white.png" alt="NETLINK Logo" class="logo-img" style="max-height: 42px;">
+                    </a>
+                </div>
+                <p>A link to all your IT needs. From reliable infrastructure to powerful software, CRM, ERP and strategic technology advisory, we help businesses work smarter and grow faster.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <ul>
+                    <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
+                    <li><a href="software.html">Software &amp; Digital Solutions</a></li>
+                    <li><a href="advisory.html">Digital Growth &amp; Advisory</a></li>
+                    <li><a href="crm.html">CRM Solutions</a></li>
+                    <li><a href="erp.html">ERP Solutions</a></li>
+                    <li><a href="website-development.html">Website Development</a></li>
+                    <li><a href="index.html">Netlink Innovations</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="front.html">Home</a></li>
+                    <li><a href="why-netlink.html">Why Netlink</a></li>
+                    <li><a href="index.html">Innovations</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Chinnabai Road, Upper Ground, Sule Complex, Opp. S V Library, Madhumati Colony, Navsari, Gujarat 396445</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98233 23456</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@netlinkitgroup.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; 2026 Netlink IT Consultancy Private Limited. All Rights Reserved.</div>
+            <div>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms &amp; Conditions</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sidebar Toggle Logic
+        const menuToggle = document.getElementById('menuToggle');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function openMenu() {
+            sidebar.classList.add('active');
+            sidebarOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        if (menuToggle) menuToggle.addEventListener('click', openMenu);
+        if (closeSidebar) closeSidebar.addEventListener('click', closeMenu);
+        if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeMenu);
+
+        // Contact Page Form Submit
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const box = document.getElementById('contactSuccessBox');
+            if (box) {
+                box.style.display = 'block';
+            }
+            e.target.reset();
+        }
+
+        // Universal Inquiry Modal Controller
+        function openInquiryModal(defaultDept) {
+            const overlay = document.getElementById('inquiryModalOverlay');
+            const deptSelect = document.getElementById('inqDepartment');
+            if (deptSelect && defaultDept) {
+                for (let i = 0; i < deptSelect.options.length; i++) {
+                    if (deptSelect.options[i].value.toLowerCase().includes(defaultDept.toLowerCase()) ||
+                        defaultDept.toLowerCase().includes(deptSelect.options[i].value.toLowerCase())) {
+                        deptSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            if (overlay) {
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeInquiryModal() {
+            const overlay = document.getElementById('inquiryModalOverlay');
+            if (overlay) {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeInquiryModal();
+        });
+
+        function handleInquirySubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const modal = form.closest('.inquiry-modal');
+            const originalHTML = form.innerHTML;
+
+            form.innerHTML = `
+                <div class="form-success-message" style="display: block;">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <strong>Inquiry Received Successfully!</strong>
+                    <p>Thank you for reaching out. A senior Netlink advisor will contact you shortly.</p>
+                </div>
+            `;
+
+            setTimeout(() => {
+                closeInquiryModal();
+                setTimeout(() => {
+                    form.innerHTML = originalHTML;
+                    form.reset();
+                }, 400);
+            }, 2200);
+        }
+    </script>
+</body>
+
+</html>
