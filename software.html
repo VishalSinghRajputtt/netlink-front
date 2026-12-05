@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Business Software Solutions | Netlink IT Consultancy</title>
-    
+
     <!-- External CSS Libraries -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -293,7 +293,7 @@
                     <div class="trust-icon-box"><img src="https://cdn-icons-png.flaticon.com/512/2830/2830305.png" alt="Government" class="trust-icon-img"></div>
                     <span>Government</span>
                 </div>
-                
+
                 <!-- Loop Duplicate -->
                 <div class="trust-item">
                     <div class="trust-icon-box"><img src="https://cdn-icons-png.flaticon.com/512/3061/3061341.png" alt="Manufacturing" class="trust-icon-img"></div>
@@ -347,7 +347,7 @@
         </div>
 
         <div class="showcase-list">
-            
+
             <!-- Row 1: Website Development (Has dedicated page: website-development.html) -->
             <div class="showcase-row">
                 <a href="website-development.html" class="showcase-media slant-left" title="View Website Development Solutions">
@@ -416,7 +416,7 @@
                 <div class="showcase-action">
                     <a href="javascript:void(0)" onclick="openInquiryModal('Mobile Applications')" class="showcase-link">Inquire Now <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
-            </div>   
+            </div>
 
             <!-- Row 6: API & Integration Services (Opens Inquiry Modal) -->
             <div class="showcase-row reverse">
@@ -733,11 +733,11 @@
                     </a>
                 </div>
                 <p>A link to all your IT needs. From reliable infrastructure to powerful software, CRM, ERP and strategic technology advisory, we help businesses work smarter and grow faster.</p>
-                <div class="social-icons">
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+               <div class="social-icons">
+                    <a href="https://www.facebook.com/share/156SXry8qTZ/"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/netlink_it_group?avpt=MnJ6MXh0NXR2empt"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/company/netlinkitgroup/"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://youtube.com/@netlinkitgroup?si=v3XzI_xWSjJjI9X4"><i class="fa-brands fa-youtube"></i></a>
                 </div>
             </div>
 
@@ -862,7 +862,7 @@
         function updateStepUI(stepIndex) {
             const steps = document.querySelectorAll('.process-step');
             const line = document.getElementById('processLineActive');
-            
+
             steps.forEach((step, index) => {
                 if(index < stepIndex) {
                     step.classList.add('active');
@@ -902,7 +902,7 @@
             const deptSelect = document.getElementById('inqDepartment');
             if (deptSelect && defaultDept) {
                 for (let i = 0; i < deptSelect.options.length; i++) {
-                    if (deptSelect.options[i].value.toLowerCase().includes(defaultDept.toLowerCase()) || 
+                    if (deptSelect.options[i].value.toLowerCase().includes(defaultDept.toLowerCase()) ||
                         defaultDept.toLowerCase().includes(deptSelect.options[i].value.toLowerCase())) {
                         deptSelect.selectedIndex = i;
                         break;
