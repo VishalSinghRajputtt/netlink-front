@@ -137,7 +137,7 @@
                 <div class="card-icon">Hardware</div>
                 <h3>Hardware & Infrastructure</h3>
                 <p>Computers, peripherals, networking, CCTV, security and automation solutions to keep your business running without interruption.</p>
-                <a href="#" class="card-link">Explore Solutions <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="hardware.html" class="card-link">Explore Solutions <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
 
@@ -219,7 +219,7 @@
                 <h2>A Link To All Your IT Needs</h2>
                 <p style="font-size: 13px; color: var(--text-muted);">Whether you need the right infrastructure, custom software or expert advising, Netlink has you covered.</p>
             </div>
-            <button class="btn-outline">View All Services &rarr;</button>
+            <a href="#solutions" class="btn-outline" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">View All Services &rarr;</a>
         </div>
 
         <div class="grid-6">
@@ -521,8 +521,8 @@
                     <div class="consult-channels-mini">
                         <span class="channels-text">Available On:</span>
                         <div class="channel-dots">
-                            <a href="https://wa.me/919823323456" target="_blank" class="dot-btn dot-whatsapp" title="WhatsApp Chat"><i class="fa-brands fa-whatsapp"></i></a>
-                            <a href="tel:+919823323456" class="dot-btn dot-phone" title="Direct Phone Call"><i class="fa-solid fa-phone"></i></a>
+                            <span class="dot-btn dot-whatsapp" title="WhatsApp Chat"><i class="fa-brands fa-whatsapp"></i></span>
+                            <span class="dot-btn dot-phone" title="Direct Phone Call"><i class="fa-solid fa-phone"></i></span>
                             <span class="dot-btn dot-video" title="Google Meet / Video Call"><i class="fa-solid fa-video"></i></span>
                             <span class="dot-btn dot-office" title="In-Person Office Meeting"><i class="fa-solid fa-handshake"></i></span>
                         </div>
@@ -1000,14 +1000,30 @@
         function handleInquirySubmit(e) {
             e.preventDefault();
             const form = e.target;
-            const name = form.name.value;
-            const phone = form.phone.value;
-            const dept = form.department.value;
-            const msg = form.message.value;
+            const name = (form.name && form.name.value ? form.name.value.trim() : '') || 'there';
+            const dept = (form.department && form.department.value) ? form.department.value : 'your inquiry';
 
-            alert('Thank you, ' + name + '! Your inquiry for ' + dept + ' has been received. Our team will contact you shortly.');
-            closeInquiryModal();
+            let successBox = form.querySelector('.form-success-message');
+            if (!successBox) {
+                successBox = document.createElement('div');
+                successBox.className = 'form-success-message';
+                form.appendChild(successBox);
+            }
+
+            successBox.innerHTML = `
+                <i class="fa-solid fa-circle-check"></i>
+                <strong>Inquiry Received Successfully!</strong>
+                <p>Thank you, ${name}! Your inquiry for ${dept} has been received. Our team will contact you shortly.</p>
+            `;
+            successBox.style.display = 'block';
             form.reset();
+
+            setTimeout(() => {
+                closeInquiryModal();
+                setTimeout(() => {
+                    successBox.style.display = 'none';
+                }, 400);
+            }, 2500);
         }
     </script>
 </body>

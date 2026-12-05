@@ -930,14 +930,30 @@
         function handleInquirySubmit(e) {
             e.preventDefault();
             const form = e.target;
-            const name = form.name.value;
-            const phone = form.phone.value;
-            const dept = form.department.value;
-            const msg = form.message.value;
-            
-            alert('Thank you, ' + name + '! Your inquiry for ' + dept + ' has been received. Our team will contact you shortly.');
-            closeInquiryModal();
+            const name = (form.name && form.name.value ? form.name.value.trim() : '') || 'there';
+            const dept = (form.department && form.department.value) ? form.department.value : 'Software & Digital Solutions';
+
+            let successBox = form.querySelector('.form-success-message');
+            if (!successBox) {
+                successBox = document.createElement('div');
+                successBox.className = 'form-success-message';
+                form.appendChild(successBox);
+            }
+
+            successBox.innerHTML = `
+                <i class="fa-solid fa-circle-check"></i>
+                <strong>Inquiry Received Successfully!</strong>
+                <p>Thank you, ${name}! Your inquiry for ${dept} has been received. Our team will contact you shortly.</p>
+            `;
+            successBox.style.display = 'block';
             form.reset();
+
+            setTimeout(() => {
+                closeInquiryModal();
+                setTimeout(() => {
+                    successBox.style.display = 'none';
+                }, 400);
+            }, 2500);
         }
     </script>
 </body>

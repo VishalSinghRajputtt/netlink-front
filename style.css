@@ -24,6 +24,10 @@
       -webkit-tap-highlight-color: transparent;
   }
 
+  html {
+      scroll-behavior: smooth;
+  }
+
   body {
       background-color: var(--card-bg);
       color: var(--text-dark);
@@ -1329,6 +1333,14 @@
 
 .dot-btn:hover {
     transform: translateY(-2px) scale(1.1);
+}
+
+.consult-channels-mini .dot-btn {
+    cursor: default;
+}
+
+.consult-channels-mini .dot-btn:hover {
+    transform: none;
 }
 
 /* Action CTAs */

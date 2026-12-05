@@ -2439,3 +2439,51 @@
 [data-theme="dark"] .direct-channel-btn i.channel-ico {
     color: #55D833 !important;
 }
+
+/* ==========================================================================
+   GLOBAL UTILITIES & FORM FEEDBACK DARK MODE FIXES
+   ========================================================================== */
+[data-theme="dark"] .border-top {
+    border-top-color: rgba(85, 216, 51, 0.16) !important;
+}
+
+[data-theme="dark"] .border-bottom {
+    border-bottom-color: rgba(85, 216, 51, 0.16) !important;
+}
+
+[data-theme="dark"] .text-green,
+[data-theme="dark"] h4.text-green,
+[data-theme="dark"] span.text-green {
+    color: #55D833 !important;
+}
+
+[data-theme="dark"] .site-breadcrumb,
+[data-theme="dark"] .site-breadcrumb a {
+    color: #AAB5AE !important;
+}
+
+[data-theme="dark"] .site-breadcrumb a:hover {
+    color: #55D833 !important;
+}
+
+[data-theme="dark"] .site-breadcrumb .text-dark {
+    color: #F5F3EC !important;
+}
+
+[data-theme="dark"] .form-success-message {
+    background: rgba(85, 216, 51, 0.12) !important;
+    border: 1.5px solid #55D833 !important;
+    color: #F5F3EC !important;
+}
+
+[data-theme="dark"] .form-success-message i {
+    color: #55D833 !important;
+}
+
+[data-theme="dark"] .form-success-message strong {
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .form-success-message p {
+    color: #9BF348 !important;
+}

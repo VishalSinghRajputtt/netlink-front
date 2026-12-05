@@ -842,7 +842,7 @@
             <div class="hw-breadcrumb">
                 <a href="front.html">Home</a>
                 <i class="fa-solid fa-chevron-right"></i>
-                <a href="#">Solutions</a>
+                <a href="front.html#solutions">Solutions</a>
                 <i class="fa-solid fa-chevron-right"></i>
                 <span>Hardware & Infrastructure</span>
             </div>
@@ -1493,19 +1493,30 @@
         function handleInquirySubmit(e) {
             e.preventDefault();
             const form = e.target;
-            const submitBtn = form.querySelector('.form-submit-btn');
-            const originalHTML = submitBtn.innerHTML;
+            const name = (form.name && form.name.value ? form.name.value.trim() : '') || 'there';
+            const dept = (form.department && form.department.value) ? form.department.value : 'Hardware & Infrastructure';
 
-            submitBtn.innerHTML = '<span>Sending Request...</span>';
-            submitBtn.style.opacity = '0.7';
+            let successBox = form.querySelector('.form-success-message');
+            if (!successBox) {
+                successBox = document.createElement('div');
+                successBox.className = 'form-success-message';
+                form.appendChild(successBox);
+            }
+
+            successBox.innerHTML = `
+                <i class="fa-solid fa-circle-check"></i>
+                <strong>Requirement Received Successfully!</strong>
+                <p>Thank you, ${name}! Your inquiry for ${dept} has been received. Our senior technology advisors will connect with you within 2 business hours.</p>
+            `;
+            successBox.style.display = 'block';
+            form.reset();
 
             setTimeout(() => {
-                alert('Thank you! Your requirement has been received. Our senior technology advisors will connect with you within 2 business hours.');
-                form.reset();
-                submitBtn.innerHTML = originalHTML;
-                submitBtn.style.opacity = '1';
                 closeInquiryModal();
-            }, 600);
+                setTimeout(() => {
+                    successBox.style.display = 'none';
+                }, 400);
+            }, 2500);
         }
     </script>
 </body>
