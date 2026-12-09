@@ -146,6 +146,7 @@
 
   .btn-green:hover {
       background: var(--primary-green-hover);
+      color: #ffffff;
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(32, 150, 71, 0.25);
   }
@@ -1260,6 +1261,7 @@
 
 .stream-wa-btn:hover {
     background: #20ba5a;
+    color: #ffffff;
     transform: translateY(-2px);
     box-shadow: 0 5px 14px rgba(37, 211, 102, 0.4);
 }
@@ -1667,6 +1669,7 @@
 
   .social-icons a:hover {
       background: var(--primary-green);
+      color: #ffffff;
   }
 
   .footer-col ul {
@@ -2084,6 +2087,7 @@ header {
 
 .btn-green:hover {
     background: var(--primary-green-hover);
+    color: #ffffff;
 }
 
 .btn-outline {

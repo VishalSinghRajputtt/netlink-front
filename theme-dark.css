@@ -768,9 +768,14 @@
 }
 
 [data-theme="dark"] .hw-filter-btn:hover {
-    background: #1b2f25 !important;
-    color: #209647 !important;
-    border-color: rgba(32, 150, 71, 0.4) !important;
+    background: #209647 !important;
+    color: #ffffff !important;
+    border-color: #209647 !important;
+    box-shadow: 0 6px 18px rgba(32, 150, 71, 0.35) !important;
+}
+
+[data-theme="dark"] .hw-filter-btn:hover i {
+    color: #ffffff !important;
 }
 
 [data-theme="dark"] .hw-filter-btn.active {
@@ -855,6 +860,112 @@
 
 [data-theme="dark"] .hw-product-card:hover .hw-card-body p {
     color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Hardware & IT Services Section */
+[data-theme="dark"] .hw-services-section {
+    background: #0D1814 !important;
+    border-top: 1px solid rgba(32, 150, 71, 0.16) !important;
+}
+
+[data-theme="dark"] .hw-services-spotlight {
+    background: linear-gradient(160deg, rgba(32, 150, 71, 0.28) 0%, #13201A 65%, #0D1814 100%) !important;
+    border: 1px solid rgba(32, 150, 71, 0.35) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(32, 150, 71, 0.18) !important;
+}
+
+[data-theme="dark"] .hw-services-pill {
+    background: #209647 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 16px rgba(32, 150, 71, 0.4) !important;
+}
+
+[data-theme="dark"] .hw-services-spotlight h3 {
+    color: #F5F3EC !important;
+}
+
+[data-theme="dark"] .hw-services-spotlight p {
+    color: #AAB5AE !important;
+}
+
+[data-theme="dark"] .hw-services-highlights li {
+    background: rgba(32, 150, 71, 0.1) !important;
+    border-color: rgba(32, 150, 71, 0.25) !important;
+    color: #F5F3EC !important;
+}
+
+[data-theme="dark"] .hw-services-highlights li i {
+    color: #209647 !important;
+}
+
+[data-theme="dark"] .hw-services-cta-btn {
+    background: #209647 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(32, 150, 71, 0.38) !important;
+}
+
+[data-theme="dark"] .hw-services-cta-btn:hover {
+    background: #197a38 !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 24px rgba(32, 150, 71, 0.5) !important;
+}
+
+[data-theme="dark"] .hw-services-cta-btn::after {
+    background: linear-gradient(
+        60deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+[data-theme="dark"] .hw-service-card {
+    background: #13201A !important;
+    border: 1px solid rgba(32, 150, 71, 0.18) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="dark"] .hw-service-card::after {
+    background: linear-gradient(
+        60deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.14) 45%,
+        rgba(32, 150, 71, 0.2) 55%,
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+[data-theme="dark"] .hw-service-card:hover {
+    background: #172922 !important;
+    border-color: #209647 !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 22px rgba(32, 150, 71, 0.25) !important;
+}
+
+[data-theme="dark"] .hw-service-icon {
+    background: rgba(32, 150, 71, 0.14) !important;
+    border-color: rgba(32, 150, 71, 0.3) !important;
+    color: #209647 !important;
+}
+
+[data-theme="dark"] .hw-service-card:hover .hw-service-icon {
+    background: #209647 !important;
+    border-color: #209647 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px rgba(32, 150, 71, 0.45) !important;
+}
+
+[data-theme="dark"] .hw-service-content h4 {
+    color: #F5F3EC !important;
+}
+
+[data-theme="dark"] .hw-service-num {
+    background: rgba(32, 150, 71, 0.14) !important;
+    color: #209647 !important;
+    border: 1px solid rgba(32, 150, 71, 0.25) !important;
+}
+
+[data-theme="dark"] .hw-service-content p {
+    color: #AAB5AE !important;
 }
 
 /* FAQ & CTA Section */

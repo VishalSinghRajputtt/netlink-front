@@ -1411,6 +1411,7 @@ h1, h2, h3, h4, h5, h6 {
 
   .btn-green:hover {
       background: var(--primary-green-hover);
+      color: #ffffff;
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(32, 150, 71, 0.25);
   }
@@ -2106,6 +2107,7 @@ h1, h2, h3, h4, h5, h6 {
 
   .social-icons a:hover {
       background: var(--primary-green);
+      color: #ffffff;
   }
 
   .footer-col ul {
@@ -2417,6 +2419,7 @@ header {
 
 .btn-green:hover {
     background: var(--primary-green-hover);
+    color: #ffffff;
 }
 
 .btn-outline {
