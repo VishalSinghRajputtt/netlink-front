@@ -376,8 +376,8 @@
                     <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
                     <li><a href="software.html">Software &amp; Digital Solutions</a></li>
                     <li><a href="advisory.html">Digital Growth &amp; Advisory</a></li>
-                    <li><a href="crm.html">CRM Solutions</a></li>
-                    <li><a href="erp.html">ERP Solutions</a></li>
+                    <!-- <li><a href="crm.html">CRM Solutions</a></li> -->
+                    <!-- <li><a href="erp.html">ERP Solutions</a></li> -->
                     <li><a href="website-development.html">Website Development</a></li>
                 </ul>
             </li>
@@ -427,8 +427,8 @@
             <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
             <li><a href="software.html">Software &amp; Digital Solutions</a></li>
             <li><a href="advisory.html">Digital Growth &amp; Advisory</a></li>
-            <li><a href="crm.html">CRM Solutions</a></li>
-            <li><a href="erp.html">ERP Solutions</a></li>
+            <!-- <li><a href="crm.html">CRM Solutions</a></li> -->
+            <!-- <li><a href="erp.html">ERP Solutions</a></li> -->
             <li><a href="website-development.html">Website Development</a></li>
             <li><a href="index.html">Innovations</a></li>
             <li><a href="why-netlink.html">Why Netlink</a></li>
@@ -674,8 +674,8 @@
                     <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
                     <li><a href="software.html">Software &amp; Digital Solutions</a></li>
                     <li><a href="advisory.html">Digital Growth &amp; Advisory</a></li>
-                    <li><a href="crm.html">CRM Solutions</a></li>
-                    <li><a href="erp.html">ERP Solutions</a></li>
+                    <!-- <li><a href="crm.html">CRM Solutions</a></li> -->
+                    <!-- <li><a href="erp.html">ERP Solutions</a></li> -->
                     <li><a href="website-development.html">Website Development</a></li>
                     <li><a href="index.html">Netlink Innovations</a></li>
                 </ul>
@@ -776,6 +776,14 @@
             if (overlay) {
                 overlay.classList.remove('active');
                 document.body.style.overflow = '';
+                const form = overlay.querySelector('form');
+                if (form && form._originalHTML) {
+                    setTimeout(() => {
+                        form.innerHTML = form._originalHTML;
+                        form.reset();
+                        delete form._originalHTML;
+                    }, 300);
+                }
             }
         }
 
@@ -786,24 +794,17 @@
         function handleInquirySubmit(e) {
             e.preventDefault();
             const form = e.target;
-            const modal = form.closest('.inquiry-modal');
-            const originalHTML = form.innerHTML;
+            if (!form._originalHTML) {
+                form._originalHTML = form.innerHTML;
+            }
 
             form.innerHTML = `
                 <div class="form-success-message" style="display: block;">
                     <i class="fa-solid fa-circle-check"></i>
                     <strong>Inquiry Received Successfully!</strong>
-                    <p>Thank you for reaching out. A senior Netlink advisor will contact you shortly.</p>
+                    <p>Thank you for reaching out. Someone from our team will contact you at the earliest.</p>
                 </div>
             `;
-
-            setTimeout(() => {
-                closeInquiryModal();
-                setTimeout(() => {
-                    form.innerHTML = originalHTML;
-                    form.reset();
-                }, 400);
-            }, 2200);
         }
     </script>
 </body>

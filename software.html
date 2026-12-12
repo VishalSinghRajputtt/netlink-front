@@ -35,8 +35,8 @@
                     <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
                     <li><a href="software.html">Software & Digital Solutions</a></li>
                     <li><a href="advisory.html">Digital Growth & Advisory</a></li>
-                    <li><a href="crm.html">CRM Solutions</a></li>
-                    <li><a href="erp.html">ERP Solutions</a></li>
+                    <!-- <li><a href="crm.html">CRM Solutions</a></li> -->
+                    <!-- <li><a href="erp.html">ERP Solutions</a></li> -->
                     <li><a href="website-development.html">Website Development</a></li>
                 </ul>
             </li>
@@ -82,8 +82,8 @@
             <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
             <li><a href="software.html">Software & Digital Solutions</a></li>
             <li><a href="advisory.html">Digital Growth & Advisory</a></li>
-            <li><a href="crm.html">CRM Solutions</a></li>
-            <li><a href="erp.html">ERP Solutions</a></li>
+            <!-- <li><a href="crm.html">CRM Solutions</a></li> -->
+            <!-- <li><a href="erp.html">ERP Solutions</a></li> -->
             <li><a href="website-development.html">Website Development</a></li>
             <li><a href="index.html">Innovations</a></li>
             <li><a href="why-netlink.html">Why Netlink</a></li>
@@ -747,8 +747,8 @@
                     <li><a href="hardware.html">Hardware &amp; Infrastructure</a></li>
                     <li><a href="software.html">Software & Digital Solutions</a></li>
                     <li><a href="advisory.html">Digital Growth & Advisory</a></li>
-                    <li><a href="crm.html">CRM Solutions</a></li>
-                    <li><a href="erp.html">ERP Solutions</a></li>
+                    <!-- <li><a href="crm.html">CRM Solutions</a></li> -->
+                    <!-- <li><a href="erp.html">ERP Solutions</a></li> -->
                     <li><a href="website-development.html">Website Development</a></li>
                     <li><a href="index.html">Netlink Innovations</a></li>
                 </ul>
@@ -920,6 +920,12 @@
             if (overlay) {
                 overlay.classList.remove('active');
                 document.body.style.overflow = '';
+                const successBox = overlay.querySelector('.form-success-message');
+                if (successBox) {
+                    setTimeout(() => {
+                        successBox.style.display = 'none';
+                    }, 300);
+                }
             }
         }
 
@@ -943,17 +949,10 @@
             successBox.innerHTML = `
                 <i class="fa-solid fa-circle-check"></i>
                 <strong>Inquiry Received Successfully!</strong>
-                <p>Thank you, ${name}! Your inquiry for ${dept} has been received. Our team will contact you shortly.</p>
+                <p>Thank you, ${name}! Your inquiry for ${dept} has been received. Someone from our team will contact you at the earliest.</p>
             `;
             successBox.style.display = 'block';
             form.reset();
-
-            setTimeout(() => {
-                closeInquiryModal();
-                setTimeout(() => {
-                    successBox.style.display = 'none';
-                }, 400);
-            }, 2500);
         }
     </script>
 </body>
