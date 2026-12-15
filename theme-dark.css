@@ -767,23 +767,56 @@
     color: #AAB5AE !important;
 }
 
+[data-theme="dark"] .hw-tab-count {
+    background: rgba(32, 150, 71, 0.18) !important;
+    color: #4ade80 !important;
+}
+
 [data-theme="dark"] .hw-filter-btn:hover {
-    background: #209647 !important;
+    background: #193125 !important;
     color: #ffffff !important;
     border-color: #209647 !important;
-    box-shadow: 0 6px 18px rgba(32, 150, 71, 0.35) !important;
+    box-shadow: 0 6px 18px rgba(32, 150, 71, 0.25) !important;
 }
 
 [data-theme="dark"] .hw-filter-btn:hover i {
-    color: #ffffff !important;
+    color: #4ade80 !important;
 }
 
 [data-theme="dark"] .hw-filter-btn.active {
     background: #209647 !important;
     color: #ffffff !important;
-    font-weight: 800 !important;
+    font-weight: 700 !important;
     border-color: #209647 !important;
     box-shadow: 0 4px 18px rgba(32, 150, 71, 0.45) !important;
+}
+
+[data-theme="dark"] .hw-filter-btn.active i {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .hw-filter-btn.active .hw-tab-count {
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .hw-catalog-status {
+    color: #AAB5AE !important;
+}
+
+[data-theme="dark"] .hw-catalog-status strong {
+    color: #F5F3EC !important;
+}
+
+[data-theme="dark"] .hw-catalog-reset {
+    border-color: rgba(32, 150, 71, 0.35) !important;
+    color: #AAB5AE !important;
+}
+
+[data-theme="dark"] .hw-catalog-reset:hover {
+    background: rgba(32, 150, 71, 0.14) !important;
+    border-color: #209647 !important;
+    color: #ffffff !important;
 }
 
 /* Product Cards Grid */
@@ -809,12 +842,24 @@
     background: #13201A !important;
     border: 1px solid rgba(32, 150, 71, 0.18) !important;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5) !important;
-    border-radius: 18px !important;
+    border-radius: 20px !important;
 }
 
 [data-theme="dark"] .hw-card-img-wrap {
     background: radial-gradient(circle at 50% 52%, rgba(32, 150, 71, 0.14) 0%, rgba(255, 255, 255, 0.05) 42%, #0D1814 82%), #0D1814 !important;
     border-bottom: 1px solid rgba(32, 150, 71, 0.16) !important;
+}
+
+[data-theme="dark"] .hw-card-cat-badge {
+    background: rgba(13, 24, 20, 0.9) !important;
+    border-color: rgba(32, 150, 71, 0.35) !important;
+    color: #4ade80 !important;
+}
+
+[data-theme="dark"] .hw-card-num {
+    background: rgba(13, 24, 20, 0.85) !important;
+    border-color: rgba(32, 150, 71, 0.22) !important;
+    color: #AAB5AE !important;
 }
 
 [data-theme="dark"] .hw-card-img-wrap img {
@@ -831,7 +876,6 @@
 
 [data-theme="dark"] .hw-card-body {
     background-color: #13201A !important;
-    transition: background-color 0.25s ease !important;
 }
 
 [data-theme="dark"] .hw-card-body h3 {
@@ -841,25 +885,47 @@
 
 [data-theme="dark"] .hw-card-body p {
     color: #AAB5AE !important;
-    transition: color 0.25s ease !important;
+}
+
+[data-theme="dark"] .hw-spec-chip {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+[data-theme="dark"] .hw-spec-chip i {
+    color: #4ade80 !important;
+}
+
+[data-theme="dark"] .hw-card-footer {
+    border-top-color: rgba(32, 150, 71, 0.16) !important;
+}
+
+[data-theme="dark"] .hw-card-cta {
+    background: rgba(32, 150, 71, 0.16) !important;
+    color: #4ade80 !important;
+}
+
+[data-theme="dark"] .hw-card-cta:hover {
+    background: #209647 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(32, 150, 71, 0.35) !important;
 }
 
 [data-theme="dark"] .hw-product-card:hover {
     border-color: #209647 !important;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(32, 150, 71, 0.3) !important;
-    transform: translateY(-8px) !important;
-}
-
-[data-theme="dark"] .hw-product-card:hover .hw-card-body {
-    background-color: #16a34a !important;
+    transform: translateY(-6px) !important;
 }
 
 [data-theme="dark"] .hw-product-card:hover .hw-card-body h3 {
-    color: #FFFFFF !important;
+    color: #4ade80 !important;
 }
 
-[data-theme="dark"] .hw-product-card:hover .hw-card-body p {
-    color: rgba(255, 255, 255, 0.95) !important;
+[data-theme="dark"] .hw-product-card:hover .hw-spec-chip {
+    background: rgba(32, 150, 71, 0.15) !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(32, 150, 71, 0.3) !important;
 }
 
 /* Hardware & IT Services Section */

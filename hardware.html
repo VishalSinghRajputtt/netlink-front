@@ -226,13 +226,13 @@
             gap: 6px;
         }
 
-        /* Static Category Strip */
+        /* Interactive Category Filter Strip */
         .hw-filter-section {
-            padding: 22px 8% 12px;
+            padding: 18px 4% 16px;
             background: #ffffff;
             position: relative;
             z-index: 10;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
             border-bottom: 1px solid #edf2f7;
         }
 
@@ -240,56 +240,98 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding-bottom: 10px;
+            flex-wrap: nowrap;
+            gap: 8px;
+            max-width: 1320px;
+            margin: 0 auto;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 4px 2px;
+        }
+
+        .hw-filter-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (max-width: 1180px) {
+            .hw-filter-bar {
+                justify-content: flex-start;
+            }
         }
 
         .hw-filter-btn {
+            flex-shrink: 0;
             white-space: nowrap;
-            padding: 8px 18px;
-            border-radius: 25px;
+            padding: 8px 14px;
+            border-radius: 30px;
             border: 1px solid #e2e8f0;
             background: #f8fafc;
             color: #475569;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
-            cursor: default;
+            cursor: pointer;
             user-select: none;
-            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
+            font-family: inherit;
         }
 
         .hw-filter-btn i {
             color: #209647;
-            transition: color 0.28s ease, transform 0.28s ease;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .hw-tab-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 20px;
+            background: rgba(32, 150, 71, 0.1);
+            color: #15803d;
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.25s ease;
         }
 
         .hw-filter-btn:hover {
+            background: #eefbf3;
+            color: #15803d;
+            border-color: rgba(32, 150, 71, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(32, 150, 71, 0.14);
+        }
+
+        .hw-filter-btn.active {
             background: #209647;
             color: #ffffff;
             border-color: #209647;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(32, 150, 71, 0.28);
+            box-shadow: 0 8px 20px rgba(32, 150, 71, 0.28);
         }
 
-        .hw-filter-btn:hover i {
+        .hw-filter-btn.active i {
             color: #ffffff;
-            transform: scale(1.1);
         }
 
-        /* Product Grid */
-        /* Products Catalog Grid (3-Column Layout Matching Screenshots 2 & 3) */
+        .hw-filter-btn.active .hw-tab-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        /* Products Catalog Grid */
         .hw-products-section {
-            padding: 70px 8% 90px;
+            padding: 64px 8% 90px;
             background: #f8fafc;
         }
 
         .hw-section-header {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 34px;
         }
 
         .hw-section-tag {
@@ -321,48 +363,151 @@
             line-height: 1.6;
         }
 
+        .hw-catalog-meta {
+            max-width: 1280px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 4px;
+        }
+
+        .hw-catalog-status {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hw-catalog-status strong {
+            color: #0f172a;
+        }
+
+        .hw-catalog-reset {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: none;
+        }
+
+        .hw-catalog-reset:hover {
+            border-color: #209647;
+            color: #209647;
+            background: #eefbf3;
+        }
+
         .hw-products-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
+            gap: 28px;
             max-width: 1280px;
             margin: 0 auto;
         }
 
         .hw-product-card {
             background: #ffffff;
-            border: 1px solid #eef2f6;
-            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease;
             position: relative;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+        }
+
+        .hw-product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #209647, #34d399);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 3;
+        }
+
+        .hw-product-card.hw-card-animate {
+            animation: hwCardReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes hwCardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .hw-card-img-wrap {
-            height: 220px;
+            height: 215px;
             width: 100%;
-            background: #f8fafc;
+            background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f7f3 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px 22px;
+            padding: 36px 24px 18px;
             position: relative;
             overflow: hidden;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .hw-card-cat-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 4px 11px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(32, 150, 71, 0.2);
+            color: #15803d;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        }
+
+        .hw-card-num {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid #e2e8f0;
+            padding: 3px 9px;
+            border-radius: 20px;
+            z-index: 2;
         }
 
         .hw-card-img-wrap img {
-            max-height: 184px;
-            max-width: 90%;
+            max-height: 158px;
+            max-width: 86%;
             width: auto;
             height: auto;
             object-fit: contain;
             display: block;
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.08));
         }
 
         .hw-card-img-wrap.hw-img-cover {
@@ -375,56 +520,121 @@
             max-width: 100%;
             max-height: 100%;
             object-fit: cover;
+            filter: none;
         }
 
         .hw-card-body {
-            padding: 26px 28px 30px;
+            padding: 22px 24px 22px;
             display: flex;
             flex-direction: column;
             flex: 1;
             background-color: #ffffff;
-            transition: background-color 0.25s ease;
         }
 
         .hw-card-body h3 {
             font-size: 19px;
             font-weight: 700;
             color: var(--hw-dark, #0f172a);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             line-height: 1.35;
             transition: color 0.25s ease;
         }
 
         .hw-card-body p {
-            font-size: 14px;
-            color: var(--hw-body, #64748b);
-            line-height: 1.6;
-            margin-bottom: 0;
-            font-style: italic;
-            transition: color 0.25s ease;
+            font-size: 13.8px;
+            color: var(--hw-body, #475569);
+            line-height: 1.62;
+            margin-bottom: 16px;
         }
 
-        /* Hover Effect (Exact 1:1 Match to Screenshot 3) */
+        .hw-card-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .hw-spec-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 11.5px;
+            font-weight: 600;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .hw-spec-chip i {
+            color: #209647;
+            font-size: 10px;
+        }
+
+        .hw-card-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .hw-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            background: rgba(32, 150, 71, 0.1);
+            color: #15803d;
+            font-size: 12.5px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .hw-card-cta i {
+            font-size: 11px;
+            transition: transform 0.25s ease;
+        }
+
+        .hw-card-cta:hover {
+            background: #209647;
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(32, 150, 71, 0.28);
+        }
+
+        .hw-card-cta:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Refined Modern Hover Effect */
         .hw-product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(22, 163, 74, 0.18), 0 4px 16px rgba(0, 0, 0, 0.04);
-            border-color: rgba(22, 163, 74, 0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(32, 150, 71, 0.14);
+            border-color: rgba(32, 150, 71, 0.45);
+        }
+
+        .hw-product-card:hover::before {
+            transform: scaleX(1);
         }
 
         .hw-product-card:hover .hw-card-img-wrap img {
-            transform: scale(1.08);
-        }
-
-        .hw-product-card:hover .hw-card-body {
-            background-color: #16a34a !important;
+            transform: scale(1.07);
         }
 
         .hw-product-card:hover .hw-card-body h3 {
-            color: #ffffff !important;
+            color: #15803d;
         }
 
-        .hw-product-card:hover .hw-card-body p {
-            color: rgba(255, 255, 255, 0.95) !important;
+        .hw-product-card:hover .hw-spec-chip {
+            background: #eefbf3;
+            color: #166534;
         }
 
         /* Services Showcase Section */
@@ -1178,212 +1388,366 @@
         </div>
     </section>
 
-    <!-- STATIC HARDWARE CATEGORIES BAR -->
+    <!-- INTERACTIVE HARDWARE CATEGORIES BAR -->
     <div class="hw-filter-section" id="productsCatalog" aria-label="Hardware Categories">
-        <div class="hw-filter-bar">
-            <span class="hw-filter-btn">
-                <i class="fa-solid fa-laptop"></i> Computers &amp; Workstations
-            </span>
-            <span class="hw-filter-btn">
-                <i class="fa-solid fa-server"></i> Servers &amp; Storage
-            </span>
-            <span class="hw-filter-btn">
-                <i class="fa-solid fa-network-wired"></i> Networking &amp; Security
-            </span>
-            <span class="hw-filter-btn">
-                <i class="fa-solid fa-video"></i> CCTV &amp; Surveillance
-            </span>
-            <span class="hw-filter-btn">
-                <i class="fa-solid fa-print"></i> Displays, Printers &amp; Peripherals
-            </span>
+        <div class="hw-filter-bar" role="tablist" aria-label="Filter hardware products by category">
+            <button type="button" class="hw-filter-btn active" data-filter="all" onclick="filterHardware('all', this)" role="tab" aria-selected="true">
+                <i class="fa-solid fa-border-all"></i> All Products <span class="hw-tab-count">16</span>
+            </button>
+            <button type="button" class="hw-filter-btn" data-filter="computing" onclick="filterHardware('computing', this)" role="tab" aria-selected="false">
+                <i class="fa-solid fa-laptop"></i> Computing &amp; Workstations <span class="hw-tab-count">4</span>
+            </button>
+            <button type="button" class="hw-filter-btn" data-filter="peripherals" onclick="filterHardware('peripherals', this)" role="tab" aria-selected="false">
+                <i class="fa-solid fa-print"></i> Displays, Printers &amp; Accessories <span class="hw-tab-count">4</span>
+            </button>
+            <button type="button" class="hw-filter-btn" data-filter="infrastructure" onclick="filterHardware('infrastructure', this)" role="tab" aria-selected="false">
+                <i class="fa-solid fa-server"></i> Servers, Networking &amp; Security <span class="hw-tab-count">4</span>
+            </button>
+            <button type="button" class="hw-filter-btn" data-filter="surveillance" onclick="filterHardware('surveillance', this)" role="tab" aria-selected="false">
+                <i class="fa-solid fa-video"></i> Surveillance, Access &amp; Voice <span class="hw-tab-count">4</span>
+            </button>
         </div>
     </div>
 
-    <!-- PRODUCTS CATALOG GRID (16 Products Matching Reference Image 2 & 3) -->
+    <!-- PRODUCTS CATALOG GRID (16 Sorted & Redesigned Hardware Cards) -->
     <section class="hw-products-section" id="hardwareProducts">
         <div class="hw-section-header">
-            <span class="hw-section-tag">PRODUCTS & SOLUTIONS CATALOG</span>
+            <span class="hw-section-tag">PRODUCTS &amp; SOLUTIONS CATALOG</span>
             <h2>Tailored Technology Hardware for Every Business Scale</h2>
-            <p>Select any product below to inspect specifications, request a corporate quote, or connect directly with our hardware specialists.</p>
+            <p>Browse by category or click Get Quote on any hardware solution below to request specifications and a tailored corporate quotation.</p>
         </div>
+
+        <!-- <div class="hw-catalog-meta">
+            <div class="hw-catalog-status" id="hwCatalogStatus">
+                <i class="fa-solid fa-layer-group text-success"></i>
+                <span>Showing <strong>16</strong> Hardware Solutions &mdash; All Categories</span>
+            </div>
+            <button type="button" class="hw-catalog-reset" id="hwCatalogReset" onclick="filterHardware('all', document.querySelector('.hw-filter-btn[data-filter=&quot;all&quot;]'))">
+                <i class="fa-solid fa-rotate-left me-1"></i> Show All 16
+            </button>
+        </div> -->
 
         <div class="hw-products-grid" id="hardwareGrid">
 
-            <!-- 1. Servers -->
-            <div class="hw-product-card">
+            <!-- 1. Laptops -->
+            <article class="hw-product-card" data-category="computing">
                 <div class="hw-card-img-wrap">
-                    <img src="images/hardware/server.png?v=2" alt="Servers">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Servers</h3>
-                    <p>Robust data protection, seamless multi-user virtualization, and centralized file sharing engineered for high availability.</p>
-                </div>
-            </div>
-
-            <!-- 2. Networking -->
-            <div class="hw-product-card">
-                <div class="hw-card-img-wrap">
-                    <img src="images/hardware/networking.png?v=3" alt="Networking">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Networking</h3>
-                    <p>We design structured networking solutions built to last for years comprising active, passive and wireless components.</p>
-                </div>
-            </div>
-
-            <!-- 3. Storage -->
-            <div class="hw-product-card">
-                <div class="hw-card-img-wrap hw-img-cover">
-                    <img src="images/hardware/storage.png?v=2" alt="Storage">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Storage</h3>
-                    <p>Data Centers, DR Solutions, NAS, SAN, and Enterprise Hybrid Cloud Storage.</p>
-                </div>
-            </div>
-
-            <!-- 4. Laptops -->
-            <div class="hw-product-card">
-                <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Computing</span>
+                    <span class="hw-card-num">01</span>
                     <img src="images/hardware/laptop.png?v=2" alt="Laptops">
                 </div>
                 <div class="hw-card-body">
                     <h3>Laptops</h3>
-                    <p>Whether you're a student, professional, or large corporate, our experts help you find the perfect device balancing performance, portability and budget.</p>
+                    <p>Ultrabooks, business-grade notebooks, and rugged corporate laptops configured with enterprise security, long battery life, and OEM warranty.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Business &amp; Pro Series</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Bulk Fleet Setup</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Commercial Desktops & Laptops', 'Laptops')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- 5. Desktops -->
-            <div class="hw-product-card">
+            <!-- 2. Desktops -->
+            <article class="hw-product-card" data-category="computing">
                 <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Computing</span>
+                    <span class="hw-card-num">02</span>
                     <img src="images/hardware/desktop.png?v=2" alt="Desktops">
                 </div>
                 <div class="hw-card-body">
                     <h3>Desktops</h3>
-                    <p>Our custom desktop PCs provide the power and performance to meet business and home computing demands while saving you money.</p>
+                    <p>Compact micro-form-factor, All-in-One, and tower desktops engineered for daily office productivity, multi-display setups, and fleet reliability.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Tower &amp; Mini PC</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> On-Site Warranty</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Commercial Desktops & Laptops', 'Desktops')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- 6. Workstations -->
-            <div class="hw-product-card">
+            <!-- 3. Assembled PCs -->
+            <article class="hw-product-card" data-category="computing">
                 <div class="hw-card-img-wrap">
-                    <img src="images/hardware/workstation.png?v=3" alt="Workstations">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Workstations</h3>
-                    <p>High-Performance Workstations designed for designers, architects, engineers, AI applications, and rendering—built to deliver speed and reliability.</p>
-                </div>
-            </div>
-
-            <!-- 7. Printers -->
-            <div class="hw-product-card">
-                <div class="hw-card-img-wrap">
-                    <img src="images/hardware/printer.png?v=3" alt="Printers">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Printers</h3>
-                    <p>For home and office use from Basic to Advanced Multifunction Machines; Ink Tank, Thermal & Label printer models from trusted brands.</p>
-                </div>
-            </div>
-
-            <!-- 8. Commercial Displays -->
-            <div class="hw-product-card">
-                <div class="hw-card-img-wrap hw-img-cover">
-                    <img src="images/hardware/commercial-display.png?v=2" alt="Commercial Displays">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Commercial Displays</h3>
-                    <p>We offer NextGen commercial display products for every need, from digital signage to interactive touchscreen panels.</p>
-                </div>
-            </div>
-
-            <!-- 9. Monitors -->
-            <div class="hw-product-card">
-                <div class="hw-card-img-wrap">
-                    <img src="images/hardware/monitor.png?v=2" alt="Monitors">
-                </div>
-                <div class="hw-card-body">
-                    <h3>Monitors</h3>
-                    <p>High quality monitors customized to your usage needs—graphic design, business productivity, home office, and entertainment.</p>
-                </div>
-            </div>
-
-            <!-- 10. Assembled PCs -->
-            <div class="hw-product-card">
-                <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Computing</span>
+                    <span class="hw-card-num">03</span>
                     <img src="images/hardware/assembled-pc.png?v=2" alt="Assembled PCs">
                 </div>
                 <div class="hw-card-body">
                     <h3>Assembled PCs</h3>
-                    <p>Our expert team hand-builds custom desktop and workstations tuned to your exact specifications, tested components, and performance needs.</p>
+                    <p>Purpose-built custom systems assembled with hand-picked, stress-tested components tailored to your exact performance, thermal, and budget goals.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Custom Specs</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Load Tested</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Commercial Desktops & Laptops', 'Assembled PCs')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- 11. Accessories -->
-            <div class="hw-product-card">
+            <!-- 4. Printers -->
+            <article class="hw-product-card" data-category="peripherals">
                 <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Peripherals</span>
+                    <span class="hw-card-num">04</span>
+                    <img src="images/hardware/printer.png?v=3" alt="Printers">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Printers</h3>
+                    <p>High-speed laser, ink-tank, multifunction, and thermal barcode printers built for reliable office document workflows and low cost per page.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Laser &amp; Ink Tank</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Barcode &amp; POS</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Hardware & Infrastructure', 'Printers')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. Monitors -->
+            <article class="hw-product-card" data-category="peripherals">
+                <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Displays</span>
+                    <span class="hw-card-num">05</span>
+                    <img src="images/hardware/monitor.png?v=2" alt="Monitors">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Monitors</h3>
+                    <p>Crisp Full HD, QHD, and 4K IPS displays with flicker-free eye care, ergonomic stands, and USB-C connectivity for modern desk setups.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> FHD / QHD / 4K</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> IPS Eye-Care</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Hardware & Infrastructure', 'Monitors')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. Accessories -->
+            <article class="hw-product-card" data-category="peripherals">
+                <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Peripherals</span>
+                    <span class="hw-card-num">06</span>
                     <img src="images/hardware/accessories.png?v=2" alt="Accessories">
                 </div>
                 <div class="hw-card-body">
                     <h3>Accessories</h3>
-                    <p>Wide range of IT peripherals from leading brands including keyboards, mouse, webcams, pen drives, UPS power backups, and adapters.</p>
+                    <p>Essential workplace peripherals including wireless keyboards, mice, webcams, docking stations, SSDs, UPS backups, and surge-protected cables.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Input &amp; Audio</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> UPS &amp; Docks</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Hardware & Infrastructure', 'Accessories')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- 12. CCTV & Surveillance -->
-            <div class="hw-product-card">
-                <div class="hw-card-img-wrap">
-                    <img src="images/hardware/cctv-system.png?v=3" alt="CCTV & Surveillance">
+            <!-- 7. Commercial Displays -->
+            <article class="hw-product-card" data-category="peripherals">
+                <div class="hw-card-img-wrap hw-img-cover">
+                    <span class="hw-card-cat-badge">Displays</span>
+                    <span class="hw-card-num">07</span>
+                    <img src="images/hardware/commercial-display.png?v=2" alt="Commercial Displays">
                 </div>
                 <div class="hw-card-body">
-                    <h3>CCTV & Surveillance</h3>
-                    <p>Protect amenities, assets, and people with tailored VMS, smart AI motion detection, and intrusion detection solutions.</p>
+                    <h3>Commercial Displays</h3>
+                    <p>24/7-rated digital signage, interactive flat panels, and boardroom display walls engineered for conference rooms, retail, and lobbies.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Interactive Touch</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Digital Signage</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Hardware & Infrastructure', 'Commercial Displays')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- 13. Voice & Telephony Solution -->
-            <div class="hw-product-card">
+            <!-- 8. Servers -->
+            <article class="hw-product-card" data-category="infrastructure">
                 <div class="hw-card-img-wrap">
-                    <img src="images/hardware/telephony.png?v=3" alt="Voice & Telephony Solution">
+                    <span class="hw-card-cat-badge">Infrastructure</span>
+                    <span class="hw-card-num">08</span>
+                    <img src="images/hardware/server.png?v=2" alt="Servers">
                 </div>
                 <div class="hw-card-body">
-                    <h3>Voice & Telephony Solution</h3>
-                    <p>Comprehensive communication systems, from EPABX to VoIP PBX to Call Center Solutions keeping office branches connected.</p>
+                    <h3>Servers</h3>
+                    <p>Scalable rack and tower servers built for ERP hosting, virtualization, centralized databases, and uninterrupted multi-user business operations.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Rack &amp; Tower</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> RAID &amp; Redundant</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Enterprise Servers', 'Servers')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- 14. Firewall & Endpoint Security -->
-            <div class="hw-product-card">
+            <!-- 9. Storage -->
+            <article class="hw-product-card" data-category="infrastructure">
+                <div class="hw-card-img-wrap hw-img-cover">
+                    <span class="hw-card-cat-badge">Infrastructure</span>
+                    <span class="hw-card-num">09</span>
+                    <img src="images/hardware/storage.png?v=2" alt="Storage">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Storage</h3>
+                    <p>High-availability NAS, SAN, and automated backup arrays designed to safeguard critical company data with fast recovery and RAID redundancy.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> NAS &amp; SAN</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> DR &amp; Backup</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Enterprise Servers', 'Storage')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 10. Networking -->
+            <article class="hw-product-card" data-category="infrastructure">
                 <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Networking</span>
+                    <span class="hw-card-num">10</span>
+                    <img src="images/hardware/networking.png?v=3" alt="Networking">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Networking</h3>
+                    <p>Structured Cat6/fiber cabling, managed PoE switches, enterprise routers, and high-density Wi-Fi 6 zones for zero-drop office connectivity.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Structured Cabling</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Mesh Wi-Fi Zones</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Networking Solutions', 'Networking')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 11. Workstations -->
+            <article class="hw-product-card" data-category="computing">
+                <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Computing</span>
+                    <span class="hw-card-num">11</span>
+                    <img src="images/hardware/workstation.png?v=3" alt="Workstations">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Workstations</h3>
+                    <p>ISV-certified multi-core and GPU-accelerated workstations built to power CAD modeling, 3D rendering, video editing, and AI workloads.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> CAD &amp; 3D Render</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> ECC &amp; Pro GPU</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Commercial Desktops & Laptops', 'Workstations')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 12. Firewall & Endpoint Security -->
+            <article class="hw-product-card" data-category="infrastructure">
+                <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Cyber Security</span>
+                    <span class="hw-card-num">12</span>
                     <img src="images/hardware/firewall.png?v=2" alt="Firewall & Endpoint Security">
                 </div>
                 <div class="hw-card-body">
-                    <h3>Firewall & Endpoint Security</h3>
-                    <p>We integrate customized firewall solutions & provide IT Compliance services for infrastructure, data security & intrusion protection.</p>
+                    <h3>Firewall &amp; Endpoint Security</h3>
+                    <p>Next-gen UTM firewalls, VPN gateways, and centralized endpoint protection that defend your network against ransomware, phishing, and intrusions.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> UTM &amp; VPN</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Ransomware Shield</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Networking Solutions', 'Firewall & Endpoint Security')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- 15. Biometric Attendance & Access -->
-            <div class="hw-product-card">
+            <!-- 13. CCTV & Surveillance -->
+            <article class="hw-product-card" data-category="surveillance">
+                <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Surveillance</span>
+                    <span class="hw-card-num">13</span>
+                    <img src="images/hardware/cctv-system.png?v=3" alt="CCTV & Surveillance">
+                </div>
+                <div class="hw-card-body">
+                    <h3>CCTV &amp; Surveillance</h3>
+                    <p>Smart IP and HD camera networks with color night vision, AI motion alerts, NVR recording, and encrypted mobile remote viewing anywhere.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> IP &amp; AI Cameras</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Mobile Live View</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('CCTV & Surveillance', 'CCTV & Surveillance')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 14. Biometric Attendance & Access Control -->
+            <article class="hw-product-card" data-category="surveillance">
                 <div class="hw-card-img-wrap hw-img-cover">
+                    <span class="hw-card-cat-badge">Access Control</span>
+                    <span class="hw-card-num">14</span>
                     <img src="images/hardware/biometric-attendance.png?v=2" alt="Biometric Attendance & Access Control">
                 </div>
                 <div class="hw-card-body">
-                    <h3>Biometric Attendance & Access Control</h3>
-                    <p>Fingerprint, facial recognition, and RFID card access terminals seamlessly connected with payroll, door locks, and shift software.</p>
+                    <h3>Biometric Attendance &amp; Access Control</h3>
+                    <p>Face, fingerprint, and RFID door-access terminals that automate shift tracking, restrict unauthorized entry, and sync seamlessly with payroll.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Face &amp; Fingerprint</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Payroll Sync</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('CCTV & Surveillance', 'Biometric Attendance & Access Control')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- 16. Smart Video Door Phone Systems -->
-            <div class="hw-product-card">
+            <!-- 15. Smart Video Door Phone Systems -->
+            <article class="hw-product-card" data-category="surveillance">
                 <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Smart Entry</span>
+                    <span class="hw-card-num">15</span>
                     <img src="images/hardware/video-door-phone.png?v=2" alt="Smart Video Door Phone Systems">
                 </div>
                 <div class="hw-card-body">
                     <h3>Smart Video Door Phone Systems</h3>
-                    <p>Interactive audio-visual intercoms with touch indoor screens and mobile doorbell routing for premises, executive cabins, and offices.</p>
+                    <p>HD audio-visual intercom panels with touchscreen indoor monitors and mobile app alerts to verify visitors and unlock doors remotely.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Touch Monitor</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> App Unlock</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('CCTV & Surveillance', 'Smart Video Door Phone Systems')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
+            </article>
+
+            <!-- 16. Voice & Telephony Solutions -->
+            <article class="hw-product-card" data-category="surveillance">
+                <div class="hw-card-img-wrap">
+                    <span class="hw-card-cat-badge">Communication</span>
+                    <span class="hw-card-num">16</span>
+                    <img src="images/hardware/telephony.png?v=3" alt="Voice & Telephony Solutions">
+                </div>
+                <div class="hw-card-body">
+                    <h3>Voice &amp; Telephony Solutions</h3>
+                    <p>IP-PBX, EPABX, SIP trunking, and multi-branch intercom systems engineered for crystal-clear business calling and seamless call routing.</p>
+                    <div class="hw-card-specs">
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> EPABX &amp; VoIP</span>
+                        <span class="hw-spec-chip"><i class="fa-solid fa-check"></i> Branch Routing</span>
+                    </div>
+                    <div class="hw-card-footer">
+                        <button type="button" class="hw-card-cta" onclick="openInquiryModal('Networking Solutions', 'Voice & Telephony Solutions')">Get Quote <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
 
         </div>
     </section>
@@ -1837,6 +2201,66 @@
 
     <!-- Interactive Filter, Accordion & Modal Scripts -->
     <script>
+        // 1. Hardware Category Tab Filtering
+        const hwCategoryLabels = {
+            all: 'All Categories',
+            computing: 'Computing & Workstations',
+            peripherals: 'Displays, Printers & Accessories',
+            infrastructure: 'Servers, Networking & Security',
+            surveillance: 'Surveillance, Access & Voice'
+        };
+
+        function filterHardware(category, btn) {
+            const activeCategory = category || 'all';
+            const targetBtn = btn || document.querySelector(`.hw-filter-btn[data-filter="${activeCategory}"]`);
+
+            document.querySelectorAll('.hw-filter-btn').forEach(tab => {
+                tab.classList.remove('active');
+                tab.setAttribute('aria-selected', 'false');
+            });
+            if (targetBtn) {
+                targetBtn.classList.add('active');
+                targetBtn.setAttribute('aria-selected', 'true');
+            }
+
+            const cards = document.querySelectorAll('#hardwareGrid .hw-product-card');
+            let visibleCount = 0;
+
+            cards.forEach((card) => {
+                const match = activeCategory === 'all' || card.getAttribute('data-category') === activeCategory;
+                card.classList.remove('hw-card-animate');
+                if (match) {
+                    card.style.display = 'flex';
+                    // Trigger staggered reveal animation cleanly
+                    void card.offsetWidth;
+                    card.style.animationDelay = `${visibleCount * 35}ms`;
+                    card.classList.add('hw-card-animate');
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const statusEl = document.getElementById('hwCatalogStatus');
+            const resetBtn = document.getElementById('hwCatalogReset');
+            const label = hwCategoryLabels[activeCategory] || 'All Categories';
+            if (statusEl) {
+                statusEl.innerHTML = `<i class="fa-solid fa-layer-group text-success"></i><span>Showing <strong>${visibleCount}</strong> Hardware ${visibleCount === 1 ? 'Solution' : 'Solutions'} &mdash; ${label}</span>`;
+            }
+            if (resetBtn) {
+                resetBtn.style.display = activeCategory === 'all' ? 'none' : 'inline-flex';
+            }
+        }
+
+        // Apply URL category filter on initial load (e.g., ?category=surveillance)
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const initialCategory = params.get('category');
+            if (initialCategory && hwCategoryLabels[initialCategory]) {
+                filterHardware(initialCategory);
+            }
+        });
+
         // Brand Tab Switching
         function switchBrandTab(category, btn) {
             document.querySelectorAll('.hw-brand-tab').forEach(b => b.classList.remove('active'));
@@ -1891,9 +2315,10 @@
         if (sidebarOverlay) sidebarOverlay.addEventListener('click', toggleSidebar);
 
         // 4. Inquiry Modal Handlers
-        function openInquiryModal(defaultService) {
+        function openInquiryModal(defaultService, productName) {
             const overlay = document.getElementById('inquiryModalOverlay');
             const select = document.getElementById('inqDepartment');
+            const messageBox = document.getElementById('inqMessage');
             if (overlay) {
                 overlay.classList.add('active');
                 document.body.style.overflow = 'hidden';
@@ -1909,6 +2334,13 @@
                     }
                 }
                 if (!match) select.value = 'Hardware & Infrastructure';
+            }
+            if (messageBox) {
+                if (productName) {
+                    messageBox.value = `Interested in ${productName}. Please share specifications and pricing details.`;
+                } else if (messageBox.value.startsWith('Interested in ')) {
+                    messageBox.value = '';
+                }
             }
         }
 
